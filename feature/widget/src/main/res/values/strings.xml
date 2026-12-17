@@ -1,0 +1,121 @@
+<resources>
+    <string name="widget_random_name">Copertina a caso</string>
+    <string name="widget_random_description">Una copertina della collezione, cambia ogni 3 ore</string>
+    <string name="widget_random_shuffle">Un\'altra copertina</string>
+    <string name="widget_grid_name">Griglia delle copertine</string>
+    <string name="widget_grid_description">Sfoglia le copertine della collezione</string>
+    <string name="widget_on_this_day_name">Accadde oggi</string>
+    <string name="widget_on_this_day_description">Anniversari di uscita e di arrivo in collezione</string>
+    <string name="widget_artist_name">Artista del giorno</string>
+    <string name="widget_artist_description">Un artista della collezione al giorno</string>
+    <string name="widget_stats_name">Statistiche</string>
+    <string name="widget_stats_description">La collezione in numeri</string>
+    <string name="widget_recognize_name">Riconosci il disco</string>
+    <string name="widget_recognize_description">Un tocco e l\'app ascolta il disco che gira e lo mette su</string>
+    <string name="widget_recognize_title">Riconosci</string>
+    <string name="widget_recognize_hint">Il disco che gira</string>
+    <string name="widget_latest_name">Ultimi arrivi</string>
+    <string name="widget_latest_description">Gli ultimi dischi entrati in collezione</string>
+
+    <string name="widget_empty">La collezione è vuota</string>
+    <string name="widget_scope_today">Oggi</string>
+    <string name="widget_scope_week">Questa settimana</string>
+    <string name="widget_scope_month">Questo mese</string>
+    <plurals name="widget_released_years_ago">
+        <item quantity="one">Uscito %2$s, %1$d anno fa</item>
+        <item quantity="other">Uscito %2$s, %1$d anni fa</item>
+    </plurals>
+    <plurals name="widget_added_years_ago">
+        <item quantity="one">In collezione da %1$d anno</item>
+        <item quantity="other">In collezione da %1$d anni</item>
+    </plurals>
+    <string name="widget_no_anniversaries">Nessun anniversario in vista</string>
+    <plurals name="widget_artist_records">
+        <item quantity="one">%d disco in collezione</item>
+        <item quantity="other">%d dischi in collezione</item>
+    </plurals>
+    <string name="widget_stats_summary">%1$s dischi · %2$s vinili · %3$s artisti</string>
+    <string name="widget_stats_title">Statistiche · %1$s</string>
+    <string name="widget_stats_next">Grafico successivo</string>
+    <string name="widget_stats_chart_decades">Decenni</string>
+    <string name="widget_stats_chart_genres">Generi</string>
+    <string name="widget_stats_chart_arrivals">Arrivi per anno</string>
+    <string name="widget_stats_chart_formats">Formati</string>
+    <string name="widget_stats_chart_ratings">Valutazioni</string>
+    <string name="widget_stats_chart_labels">Etichette</string>
+    <string name="widget_stats_chart_styles">Stili</string>
+    <string name="widget_stats_rating">%1$d★</string>
+    <string name="widget_stats_year">\'%1$02d</string>
+    <string name="widget_stats_format_single">LP</string>
+    <string name="widget_stats_format_double">Doppio LP</string>
+    <string name="widget_stats_format_multi">3+ LP</string>
+    <string name="widget_stats_format_box">Box set</string>
+    <string name="widget_stats_format_ten">10\"</string>
+    <string name="widget_stats_format_seven">7\"</string>
+    <string name="widget_stats_format_other">Altro</string>
+    <plurals name="widget_stats_top_artist">
+        <item quantity="one">Artista più presente: %1$s (%2$d disco)</item>
+        <item quantity="other">Artista più presente: %1$s (%2$d dischi)</item>
+    </plurals>
+    <string name="widget_stats_latest">Ultimo arrivo: %1$s</string>
+    <string name="widget_stats_oldest">Il più antico: %1$s, del %2$d</string>
+    <plurals name="widget_stats_first_arrival">
+        <item quantity="one">Primo arrivo, %1$d anno fa: %2$s</item>
+        <item quantity="other">Primo arrivo, %1$d anni fa: %2$s</item>
+    </plurals>
+    <string name="widget_stats_first_arrival_recent">Primo arrivo, quest\'anno: %1$s</string>
+    <plurals name="widget_stats_credited">
+        <item quantity="one">Musicista più ricorrente: %1$s (%2$d disco)</item>
+        <item quantity="other">Musicista più ricorrente: %1$s (%2$d dischi)</item>
+    </plurals>
+    <plurals name="widget_stats_track">
+        <item quantity="one">«%1$s» compare in %2$d disco</item>
+        <item quantity="other">«%1$s» compare in %2$d dischi</item>
+    </plurals>
+    <plurals name="widget_stats_label">
+        <item quantity="one">Etichetta più presente: %1$s (%2$d disco)</item>
+        <item quantity="other">Etichetta più presente: %1$s (%2$d dischi)</item>
+    </plurals>
+    <plurals name="widget_stats_best_year">
+        <item quantity="one">Nel %2$d è arrivato %1$d disco: l\'anno più ricco</item>
+        <item quantity="other">Nel %2$d sono arrivati %1$d dischi: l\'anno più ricco</item>
+    </plurals>
+    <plurals name="widget_stats_biggest_box">
+        <item quantity="one">%1$d vinile in %2$s: il box più grande</item>
+        <item quantity="other">%1$d vinili in %2$s: il box più grande</item>
+    </plurals>
+    <plurals name="widget_stats_most_tracks">
+        <item quantity="one">%1$d brano in %2$s, il record</item>
+        <item quantity="other">%1$d brani in %2$s, il record</item>
+    </plurals>
+    <plurals name="widget_stats_five_stars">
+        <item quantity="one">%1$d disco a 5 stelle · voto medio %2$s★</item>
+        <item quantity="other">%1$d dischi a 5 stelle · voto medio %2$s★</item>
+    </plurals>
+    <plurals name="widget_stats_this_year">
+        <item quantity="one">Nel %2$d è arrivato %1$d disco · decennio preferito: anni \'%3$02d</item>
+        <item quantity="other">Nel %2$d sono arrivati %1$d dischi · decennio preferito: anni \'%3$02d</item>
+    </plurals>
+    <string name="widget_stats_decade">\'%1$02d</string>
+
+    <string name="widget_grid_config_title">Griglia delle copertine</string>
+    <string name="widget_grid_config_order">Ordine</string>
+    <string name="widget_grid_config_folder">Cartella</string>
+    <string name="widget_grid_config_all_folders">Tutta la collezione</string>
+    <string name="widget_grid_config_save">Aggiungi widget</string>
+    <string name="widget_grid_config_update">Salva</string>
+    <string name="widget_grid_config_artists">Artisti</string>
+    <string name="widget_grid_config_all_artists">Tutti gli artisti</string>
+    <string name="widget_grid_config_search_artist">Cerca artista</string>
+    <string name="widget_grid_config_artist_count">%1$s · %2$d</string>
+    <string name="widget_grid_dir_artist_asc">A → Z</string>
+    <string name="widget_grid_dir_artist_desc">Z → A</string>
+    <string name="widget_grid_dir_year_asc">Dal più vecchio</string>
+    <string name="widget_grid_dir_year_desc">Dal più recente</string>
+    <string name="widget_grid_dir_added_asc">Dal primo arrivo</string>
+    <string name="widget_grid_dir_added_desc">Dall\'ultimo arrivo</string>
+    <string name="widget_grid_order_artist">Per artista</string>
+    <string name="widget_grid_order_year">Per anno di uscita</string>
+    <string name="widget_grid_order_added">Per data di arrivo</string>
+    <string name="widget_grid_order_random">Casuale</string>
+</resources>

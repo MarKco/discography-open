@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.Discography" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.Discography.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_vinyl_animated</item>
+        <item name="windowSplashScreenAnimationDuration">1000</item>
+        <item name="postSplashScreenTheme">@style/Theme.Discography</item>
+    </style>
+
+    <color name="splash_background">#FFF8EBD8</color>
+</resources>

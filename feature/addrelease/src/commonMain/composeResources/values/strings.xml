@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_addrelease_title">Aggiungi da Discogs</string>
+    <string name="feature_addrelease_back">Indietro</string>
+    <string name="feature_addrelease_hint">Incolla il link di una release (o di un master) di Discogs</string>
+    <string name="feature_addrelease_link">Link Discogs</string>
+    <string name="feature_addrelease_paste">Incolla</string>
+    <string name="feature_addrelease_search">Cerca</string>
+    <string name="feature_addrelease_loading">Scarico i dati del disco…</string>
+    <string name="feature_addrelease_add">Aggiungi</string>
+    <string name="feature_addrelease_adding">Aggiungo…</string>
+    <string name="feature_addrelease_cancel">Annulla</string>
+    <string name="feature_addrelease_tracks">%1$d brani</string>
+    <string name="feature_addrelease_owned_one">Questo disco è già nella collezione. Puoi aggiungerne un'altra copia.</string>
+    <string name="feature_addrelease_owned_many">Questo disco è già nella collezione (%1$d copie). Puoi aggiungerne un'altra.</string>
+    <string name="feature_addrelease_error_no_token">Questa versione dell'app non ha il token Discogs.</string>
+    <string name="feature_addrelease_error_no_link">Non trovo un link a una release di Discogs.</string>
+    <string name="feature_addrelease_error_not_found">Discogs non conosce questa release.</string>
+    <string name="feature_addrelease_error_rate_limited">Troppe richieste a Discogs: riprova tra un minuto.</string>
+    <string name="feature_addrelease_error_network">Impossibile contattare Discogs. Controlla la connessione.</string>
+    <string name="feature_addrelease_error_other">Qualcosa è andato storto. Riprova.</string>
+    <string name="feature_addrelease_purchase">Acquisto</string>
+    <string name="feature_addrelease_purchase_hint">Facoltativo: dove, quando e a quanto l'hai preso. Lo puoi sempre cambiare dal disco.</string>
+</resources>

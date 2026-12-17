@@ -1,0 +1,51 @@
+<resources>
+    <string name="feature_artist_back">Indietro</string>
+    <string name="feature_artist_main">Come artista principale</string>
+    <string name="feature_artist_credits">Nei credits</string>
+    <string name="feature_artist_members">Membri</string>
+    <string name="feature_artist_groups">Gruppi</string>
+    <string name="feature_artist_real_name">Nome reale: %1$s</string>
+    <plurals name="feature_artist_records">
+        <item quantity="one">%1$d disco in collezione</item>
+        <item quantity="other">%1$d dischi in collezione</item>
+    </plurals>
+    <string name="feature_artist_more">Leggi tutto</string>
+    <string name="feature_artist_less">Riduci</string>
+    <string name="feature_artist_roles">Ruoli</string>
+    <string name="feature_artist_roles_note">Dischi della collezione per ruolo (i dettagli tra parentesi di Discogs sono uniti: 'Drums [Acoustic]' conta come 'Drums'). Un tap sulla barra elenca i dischi.</string>
+    <string name="feature_artist_collaborators">Ha lavorato con</string>
+    <string name="feature_artist_collaborators_note">Artisti principali, musicisti e produttori accreditati sugli stessi dischi, per numero di dischi in comune. Il nome apre la sua pagina.</string>
+    <string name="feature_artist_show_all">Mostra tutti (%1$d)</string>
+    <string name="feature_artist_separation">Gradi di separazione</string>
+    <string name="feature_artist_listens">Ascolti</string>
+    <string name="feature_artist_listens_summary">%1$s · %2$s · %3$s</string>
+    <string name="feature_artist_listens_credits">e %1$s di dischi in cui compare nei credits</string>
+    <string name="feature_artist_top_records">I più ascoltati</string>
+    <string name="feature_artist_collection_share">Nella collezione</string>
+    <string name="feature_artist_share_percent" formatted="false">%1$d%</string>
+    <string name="feature_artist_share_small" formatted="false">&lt;1%</string>
+    <plurals name="feature_artist_share_of">
+        <item quantity="one">%1$d disco su %2$d</item>
+        <item quantity="other">%1$d dischi su %2$d</item>
+    </plurals>
+    <string name="feature_artist_decades">Dischi per decade</string>
+    <string name="feature_artist_decade">Anni '%1$s</string>
+    <string name="feature_artist_decade_2000">Anni %1$d</string>
+    <string name="feature_artist_decade_short">'%1$s</string>
+    <plurals name="feature_artist_decade_records">
+        <item quantity="one">%1$d disco</item>
+        <item quantity="other">%1$d dischi</item>
+    </plurals>
+    <string name="feature_artist_kpi_records">Dischi</string>
+    <string name="feature_artist_kpi_listens">Ascolti</string>
+    <string name="feature_artist_kpi_hours">Ore di musica</string>
+    <string name="feature_artist_kpi_share">Della collezione</string>
+    <string name="feature_artist_kpi_last">Ultimo ascolto</string>
+    <string name="feature_artist_kpi_first">Primo ascolto</string>
+    <string name="feature_artist_kpi_top_record">Disco più ascoltato</string>
+    <string name="feature_artist_kpi_value">Valore Discogs</string>
+    <string name="feature_artist_kpi_spent">Speso</string>
+    <string name="feature_artist_kpi_oldest">Disco più vecchio</string>
+    <string name="feature_artist_kpi_newest">Disco più recente</string>
+    <string name="feature_artist_kpi_credit_listens">Ascolti nei crediti</string>
+</resources>

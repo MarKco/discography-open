@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_separation_title">Gradi di separazione</string>
+    <string name="feature_separation_hint">Scegli due persone tra artisti, musicisti, produttori e chiunque sia nei crediti: vedrai la catena di dischi più corta che le collega.</string>
+    <string name="feature_separation_back">Indietro</string>
+    <string name="feature_separation_from">Da</string>
+    <string name="feature_separation_to">A</string>
+    <string name="feature_separation_search">Cerca un nome</string>
+    <string name="feature_separation_clear">Cambia persona</string>
+    <string name="feature_separation_swap">Scambia le due persone</string>
+    <string name="feature_separation_only_musicians">Solo musicisti e produttori</string>
+    <string name="feature_separation_only_musicians_summary">Ignora grafici, tecnici del suono e altri crediti non musicali</string>
+    <string name="feature_separation_no_match">Nessuna persona con questo nome nei crediti</string>
+    <string name="feature_separation_loading">Leggo i crediti…</string>
+
+    <plurals name="feature_separation_releases">
+        <item quantity="one">%1$d disco</item>
+        <item quantity="other">%1$d dischi</item>
+    </plurals>
+    <plurals name="feature_separation_degrees">
+        <item quantity="one">grado di separazione</item>
+        <item quantity="other">gradi di separazione</item>
+    </plurals>
+    <string name="feature_separation_same_release">Compaiono sullo stesso disco</string>
+    <string name="feature_separation_same_person">Hai scelto due volte la stessa persona</string>
+    <string name="feature_separation_not_connected">Nessun collegamento</string>
+    <string name="feature_separation_not_connected_body">Tra %1$s e %2$s non c'è nessuna catena di dischi nella tua collezione.</string>
+    <string name="feature_separation_path_title">Il percorso più corto</string>
+    <string name="feature_separation_main_artist">Artista</string>
+    <string name="feature_separation_role_line">%1$s · %2$s</string>
+    <plurals name="feature_separation_more">
+        <item quantity="one">+%1$d altro disco in comune</item>
+        <item quantity="other">+%1$d altri dischi in comune</item>
+    </plurals>
+    <string name="feature_separation_shared_title">Dischi in cui compaiono entrambi</string>
+    <string name="feature_separation_shared_none">Nessun disco in comune: il collegamento passa da altre persone.</string>
+</resources>

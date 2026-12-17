@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Static shortcuts of the launcher icon (long press). Each opens MainActivity with a discography:// address
+    that WidgetDeepLink understands, the same mechanism the widgets use: tab/<name> shows a home tab, quiz opens "Indovina".
+    Template: android:targetPackage can't read a placeholder, so the task generateShortcuts (app/build.gradle.kts) writes
+    res/xml/shortcuts.xml with @applicationId@ replaced by the app's applicationId.
+-->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="collection"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_collection"
+        android:shortcutShortLabel="@string/shortcut_collection_short"
+        android:shortcutLongLabel="@string/shortcut_collection_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="discography://tab/collection"
+            android:targetClass="com.ilsecondodasinistra.discography.MainActivity"
+            android:targetPackage="@applicationId@" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="random"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_random"
+        android:shortcutShortLabel="@string/shortcut_random_short"
+        android:shortcutLongLabel="@string/shortcut_random_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="discography://tab/random"
+            android:targetClass="com.ilsecondodasinistra.discography.MainActivity"
+            android:targetPackage="@applicationId@" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="quiz"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_quiz"
+        android:shortcutShortLabel="@string/shortcut_quiz_short"
+        android:shortcutLongLabel="@string/shortcut_quiz_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="discography://quiz/start"
+            android:targetClass="com.ilsecondodasinistra.discography.MainActivity"
+            android:targetPackage="@applicationId@" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="recognize"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_recognize"
+        android:shortcutShortLabel="@string/shortcut_recognize_short"
+        android:shortcutLongLabel="@string/shortcut_recognize_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="discography://recognize"
+            android:targetClass="com.ilsecondodasinistra.discography.MainActivity"
+            android:targetPackage="@applicationId@" />
+    </shortcut>
+</shortcuts>

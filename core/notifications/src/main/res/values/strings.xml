@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_notifications_channel_now_playing">In ascolto</string>
+    <string name="core_notifications_channel_now_playing_description">Il disco che hai messo su, finché gira</string>
+    <string name="core_notifications_now_playing_title">%1$s</string>
+    <string name="core_notifications_now_playing_track">%1$s — %2$s</string>
+    <string name="core_notifications_now_playing_text">%1$s · sul piatto</string>
+    <string name="core_notifications_action_stop">Interrompi ascolto</string>
+    <string name="core_notifications_minutes_left">−%1$d\'</string>
+    <string name="core_notifications_next_title">Prossimo nel percorso: %1$s</string>
+    <string name="core_notifications_next_text">%1$s</string>
+    <string name="core_notifications_action_play_next">Metti su</string>
+</resources>

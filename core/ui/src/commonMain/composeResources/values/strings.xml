@@ -1,0 +1,319 @@
+<resources>
+    <string name="core_ui_on_the_cover">In copertina: %1$s</string>
+    <string name="core_ui_expand">Apri</string>
+    <string name="core_ui_collapse">Chiudi</string>
+    <string name="core_ui_summary">Riepilogo</string>
+    <string name="core_ui_configure_tiles">Scegli i riquadri</string>
+    <string name="core_ui_cover_of">Copertina di %1$s</string>
+    <string name="core_ui_my_copy">La mia copia</string>
+    <string name="core_ui_folder">Cartella</string>
+    <string name="core_ui_added_on">Aggiunto il</string>
+    <string name="core_ui_media_condition">Disco</string>
+    <string name="core_ui_sleeve_condition">Copertina</string>
+    <string name="core_ui_notes">Note</string>
+    <string name="core_ui_tracklist">Tracklist</string>
+    <string name="core_ui_side">Lato %1$s</string>
+    <string name="core_ui_credits">Formazione e credits</string>
+    <string name="core_ui_edition">Edizione</string>
+    <string name="core_ui_label">Etichetta</string>
+    <string name="core_ui_now_playing_open">In ascolto: %1$s. Apri il disco</string>
+    <string name="core_ui_country">Paese</string>
+    <string name="core_ui_country_europe">Europa</string>
+    <string name="core_ui_country_world">Mondo</string>
+    <string name="core_ui_country_unknown">Sconosciuto</string>
+    <string name="core_ui_released">Pubblicazione</string>
+    <string name="core_ui_first_release">Prima uscita</string>
+    <string name="core_ui_format">Formato</string>
+    <string name="core_ui_genres">Generi e stili</string>
+    <string name="core_ui_community">Community Discogs</string>
+    <string name="core_ui_community_value">%1$s / 5 · %2$d voti · %3$d lo hanno · %4$d lo cercano</string>
+    <string name="core_ui_companies">Aziende e studi</string>
+    <string name="core_ui_identifiers">Codici, barcode e matrici</string>
+    <string name="core_ui_release_notes">Note dell'edizione</string>
+    <string name="core_ui_show_all">Mostra tutto</string>
+    <string name="core_ui_show_less">Mostra meno</string>
+    <string name="core_ui_gallery">Immagini</string>
+    <string name="core_ui_images_count">%1$d immagini</string>
+    <string name="core_ui_no_rating">Nessun voto</string>
+    <string name="core_ui_play">Metti su</string>
+    <string name="core_ui_play_record">Metti su il disco</string>
+    <string name="core_ui_open_spotify">Apri su Spotify</string>
+    <string name="core_ui_stop">Interrompi ascolto</string>
+    <string name="core_ui_stop_remaining">Interrompi · −%1$s</string>
+    <string name="core_ui_mark_listened">Segna come ascoltato</string>
+    <string name="core_ui_marked_listened">Segnato come ascoltato</string>
+    <string name="core_ui_mark_half_listened">Mezzo ascolto</string>
+    <string name="core_ui_mark_half_listened_menu">Segna mezzo ascolto</string>
+    <string name="core_ui_marked_half_listened">Segnato come mezzo ascolto</string>
+    <string name="core_ui_listens">Ascolti</string>
+    <string name="core_ui_listens_one">%1$s ascolto</string>
+    <string name="core_ui_listens_many">%1$s ascolti</string>
+    <string name="core_ui_listens_last">ultimo %1$s</string>
+    <string name="core_ui_playing_now">In ascolto ora · −%1$s</string>
+    <string name="core_ui_never_listened">Non l'hai ancora messo su</string>
+    <string name="core_ui_listen_full">intero</string>
+    <string name="core_ui_listen_half">mezzo</string>
+    <string name="core_ui_listen_full_label">Intero</string>
+    <string name="core_ui_listen_half_label">Mezzo</string>
+    <string name="core_ui_listens_show_all">Mostra tutti (%1$d)</string>
+    <string name="core_ui_listens_show_less">Mostra meno</string>
+    <string name="core_ui_listen_deleted">Ascolto eliminato</string>
+    <string name="core_ui_undo">Annulla</string>
+    <string name="core_ui_delete_listen">Elimina ascolto</string>
+    <string name="core_ui_edit_listen">Modifica ascolto</string>
+    <string name="core_ui_listen_date">Data</string>
+    <string name="core_ui_listen_time">Ora</string>
+    <string name="core_ui_delete">Elimina</string>
+    <string name="core_ui_save">Salva</string>
+    <string name="core_ui_ok">OK</string>
+    <string name="core_ui_close">Chiudi</string>
+    <string name="core_ui_live">Live</string>
+    <string name="core_ui_live_partial">In parte live</string>
+    <string name="core_ui_live_none">Non live</string>
+    <string name="core_ui_live_badge">LIVE</string>
+    <string name="core_ui_live_badge_partial">LIVE ½</string>
+    <string name="core_ui_live_title">Dal vivo</string>
+    <string name="core_ui_live_auto">Automatico</string>
+    <string name="core_ui_live_now">Ora: %1$s. «Automatico» segue il catalogo e MusicBrainz.</string>
+    <string name="core_ui_live_menu">Dal vivo…</string>
+    <string name="core_ui_live_row">Dal vivo</string>
+    <string name="core_ui_live_row_corrected">%1$s (deciso da te)</string>
+    <string name="core_ui_cancel">Annulla</string>
+    <string name="core_ui_month_detail">%1$s · %2$s</string>
+    <string name="core_ui_purchase_title">Acquisto</string>
+    <string name="core_ui_purchase_edit">Modifica acquisto</string>
+    <string name="core_ui_purchase_edit_title">Acquisto</string>
+    <string name="core_ui_purchase_none">Nessun dato di acquisto</string>
+    <string name="core_ui_purchase_add">Aggiungi</string>
+    <string name="core_ui_purchase_kind">Tipo</string>
+    <string name="core_ui_purchase_shop">Negozio</string>
+    <string name="core_ui_purchase_date">Data</string>
+    <string name="core_ui_purchase_price">Prezzo</string>
+    <string name="core_ui_purchase_price_unknown">Non indicato</string>
+    <string name="core_ui_purchase_kind_purchased">Acquistato</string>
+    <string name="core_ui_purchase_kind_gift">Regalo</string>
+    <string name="core_ui_purchase_kind_inherited">Collezione di famiglia</string>
+    <string name="core_ui_purchase_kind_unknown">Sconosciuto</string>
+    <string name="core_ui_purchase_review">Da rivedere: %1$s</string>
+    <string name="core_ui_purchase_reviewed">Segna come rivisto</string>
+    <string name="core_ui_purchase_flag_approximate">prezzo approssimato</string>
+    <string name="core_ui_purchase_flag_multiple_prices">più importi</string>
+    <string name="core_ui_purchase_flag_foreign_currency">valuta estera</string>
+    <string name="core_ui_purchase_flag_discount">sconto o buono</string>
+    <string name="core_ui_purchase_flag_shipping">spedizione</string>
+    <string name="core_ui_purchase_flag_bundle">lotto</string>
+    <string name="core_ui_purchase_flag_multiple_copies">più copie</string>
+    <string name="core_ui_purchase_flag_uncertain_shop">negozio incerto</string>
+    <string name="core_ui_purchase_year">Anno</string>
+    <string name="core_ui_purchase_month">Mese</string>
+    <string name="core_ui_purchase_month_none">Nessun mese</string>
+    <string name="core_ui_purchase_day">Giorno</string>
+    <string name="core_ui_purchase_date_error">Data non valida</string>
+    <string name="core_ui_purchase_price_hint">Prezzo (€)</string>
+    <string name="core_ui_purchase_price_error">Importo non valido</string>
+    <string name="core_ui_purchase_clear">Cancella dati</string>
+    <string name="core_ui_market_value">Valore Discogs</string>
+    <string name="core_ui_market_lowest">Minimo in vendita</string>
+    <string name="core_ui_market_value_condition">%1$s (%2$s)</string>
+    <string name="core_ui_market_updated">Aggiornato a %1$s</string>
+    <string name="core_ui_market_saved">Hai risparmiato %1$s (%2$d% rispetto al valore Discogs)</string>
+    <string name="core_ui_market_overpaid">Hai pagato %1$s in più (%2$d% sopra il valore Discogs)</string>
+    <string name="core_ui_market_saved_lowest">Hai risparmiato %1$s (%2$d% rispetto al minimo in vendita su Discogs)</string>
+    <string name="core_ui_market_overpaid_lowest">Hai pagato %1$s in più (%2$d% sopra il minimo in vendita su Discogs)</string>
+    <string name="core_ui_market_even">In linea con il mercato</string>
+    <string name="core_ui_purchase_today">Oggi</string>
+    <string name="core_ui_purchase_clear_title">Cancellare i dati di acquisto?</string>
+    <string name="core_ui_purchase_clear_message">Tipo, negozio, data e prezzo di questa copia vengono azzerati. La nota di Discogs resta com'è.</string>
+    <string name="core_ui_timing_title">Quando lo ascolti</string>
+    <string name="core_ui_timing_parts">Fasce del giorno</string>
+    <string name="core_ui_timing_days">Giorni della settimana</string>
+    <string name="core_ui_timing_part_hours">%1$s · %2$d–%3$d</string>
+    <string name="core_ui_timing_hour_detail">Ore %1$d · %2$s</string>
+    <string name="core_ui_timing_cell_detail">%1$s, ore %2$d · %3$s</string>
+    <string name="core_ui_timing_day_detail">%1$s · %2$s</string>
+    <string name="core_ui_timing_hint_record">Lo ascolti soprattutto %1$s %2$s.</string>
+    <string name="core_ui_timing_hint_all">Ascolti soprattutto %1$s %2$s.</string>
+    <string-array name="core_ui_timing_part_name">
+        <item>Notte</item>
+        <item>Mattina</item>
+        <item>Pomeriggio</item>
+        <item>Sera</item>
+        <item>Tarda sera</item>
+    </string-array>
+    <string-array name="core_ui_timing_part_phrase">
+        <item>di notte</item>
+        <item>di mattina</item>
+        <item>nel pomeriggio</item>
+        <item>di sera</item>
+        <item>a tarda sera</item>
+    </string-array>
+    <string-array name="core_ui_timing_on_day">
+        <item>il lunedì</item>
+        <item>il martedì</item>
+        <item>il mercoledì</item>
+        <item>il giovedì</item>
+        <item>il venerdì</item>
+        <item>il sabato</item>
+        <item>la domenica</item>
+    </string-array>
+    <string name="core_ui_wishlist_add">Aggiungi a Wish-listening</string>
+    <string name="core_ui_wishlist_remove">Rimuovi da Wish-listening</string>
+    <string name="core_ui_wishlist_added">Aggiunto a Wish-listening</string>
+    <string name="core_ui_wishlist_removed">Rimosso da Wish-listening</string>
+    <string name="core_ui_credited_exclude_main">Escludi artisti principali</string>
+    <string name="core_ui_credited_exclude_authors">Escludi autori (testi, musiche, canzoni)</string>
+    <plurals name="core_ui_ranking_items">
+        <item quantity="one">%1$d voce</item>
+        <item quantity="other">%1$d voci</item>
+    </plurals>
+    <plurals name="core_ui_credit_records">
+        <item quantity="one">%1$d disco</item>
+        <item quantity="other">%1$d dischi</item>
+    </plurals>
+    <string name="core_ui_credits_mb_legend">MB = credito da MusicBrainz</string>
+    <string name="core_ui_credits_main_legend">OR = credito di un'altra edizione su Discogs, di solito l'originale (questa edizione non lo riporta)</string>
+    <string name="core_ui_credits_both_legend">MB = credito da MusicBrainz · OR = credito di un'altra edizione su Discogs, di solito l'originale (questa edizione non lo riporta)</string>
+    <string name="core_ui_track_credits_musicians">Musicisti</string>
+    <string name="core_ui_track_credits_others">Altri crediti</string>
+    <string name="core_ui_track_credits_none">Nessun credito indicato per questo brano.</string>
+    <string name="core_ui_track_credits_whole">Su tutto il disco</string>
+    <string name="core_ui_track_credits_whole_note">Crediti del disco senza brani indicati: valgono per il disco, non è detto che suonino proprio questo brano.</string>
+    <string name="core_ui_credited_main_artist">Artista principale</string>
+    <string name="core_ui_credited_open_artist">Vai alla pagina dell'artista</string>
+    <string name="core_ui_credited_separation">Gradi di separazione</string>
+    <string name="core_ui_lyrics">Testo</string>
+    <string name="core_ui_lyrics_album">Testi dell'album</string>
+    <string name="core_ui_lyrics_synced">Testo sincronizzato</string>
+    <string name="core_ui_lyrics_notes">Note</string>
+    <string name="core_ui_lyrics_translated">Traduzione</string>
+    <string name="core_ui_recognize">Riconosci il disco e mettilo su</string>
+    <string name="core_ui_recognize_listening">Sto ascoltando…</string>
+    <string name="core_ui_recognize_listening_again">Riprovo, ascolto un po' più a lungo…</string>
+    <string name="core_ui_recognize_listening_hint">Tieni il telefono vicino alle casse</string>
+    <string name="core_ui_recognize_identifying">Cerco il brano…</string>
+    <string name="core_ui_recognize_identifying_hint">Parte solo l'impronta del suono, non la registrazione</string>
+    <string name="core_ui_recognize_heard">Riconosciuto</string>
+    <string name="core_ui_recognize_choose_title">Su quale disco lo stai ascoltando?</string>
+    <string name="core_ui_recognize_choose_hint">Il brano è su più dischi della collezione: scegli quello sul piatto</string>
+    <string name="core_ui_recognize_confirm_title">È questo il disco?</string>
+    <string name="core_ui_recognize_confirm_hint">Ha un brano con questo titolo, ma artista o album non coincidono con quelli riconosciuti</string>
+    <string name="core_ui_recognize_same_album">Stesso album</string>
+    <string name="core_ui_recognize_from_album">dall'album «%1$s»</string>
+    <string name="core_ui_playing_card_label">In ascolto</string>
+    <string name="core_ui_playing_card_open">Apri il disco</string>
+    <string name="core_ui_recognize_started">Riconosciuto: «%1$s» messo su</string>
+    <string name="core_ui_recognize_not_in_collection">Non è in collezione</string>
+    <string name="core_ui_recognize_not_in_collection_text">«%1$s» di %2$s è stato riconosciuto, ma non risulta in nessun disco che possiedi.</string>
+    <string name="core_ui_recognize_not_recognized">Non l'ho riconosciuto</string>
+    <string name="core_ui_recognize_not_recognized_text">Avvicina il telefono alle casse e riprova. Un disco raro potrebbe non essere nel catalogo di Shazam.</string>
+    <string name="core_ui_recognize_rate_limited">Troppe richieste</string>
+    <string name="core_ui_recognize_rate_limited_text">Shazam ha limitato le richieste da questa rete, che può essere condivisa con altri (wifi pubblico, dati mobili, VPN). Riprova tra qualche minuto o cambia rete.</string>
+    <string name="core_ui_recognize_rate_limited_seconds">Shazam ha limitato le richieste da questa rete e chiede di aspettare circa %1$d secondi. Puoi anche cambiare rete (wifi o dati mobili) e riprovare subito.</string>
+    <string name="core_ui_recognize_rate_limited_minutes">Shazam ha limitato le richieste da questa rete e chiede di aspettare circa %1$d minuti. Puoi anche cambiare rete (wifi o dati mobili) e riprovare subito.</string>
+    <string name="core_ui_recognize_unreachable">Nessuna risposta</string>
+    <string name="core_ui_recognize_unreachable_text">Controlla la connessione e riprova.</string>
+    <string name="core_ui_recognize_no_microphone">Microfono non disponibile</string>
+    <string name="core_ui_recognize_no_microphone_text">Consenti l'uso del microfono all'app per riconoscere il disco che sta girando.</string>
+    <string name="core_ui_recognize_retry">Riprova</string>
+    <string name="core_ui_recognize_pick">Scegli a mano</string>
+    <string name="core_ui_recognize_pick_title">Scegli il disco</string>
+    <string name="core_ui_recognize_pick_hint">Artista, album, brano…</string>
+    <string name="core_ui_recognize_pick_empty">Nessun disco trovato</string>
+    <string name="core_ui_recognize_settings">Apri impostazioni</string>
+    <string name="core_ui_recognize_history">Cronologia riconoscimenti</string>
+    <string name="core_ui_recognize_side_title">Ho riconosciuto il lato %1$s</string>
+    <string name="core_ui_recognize_side_text">Metti su tutto il disco, a partire da questo lato, o solo il lato %1$s?</string>
+    <string name="core_ui_recognize_side_whole">Tutto il disco</string>
+    <string name="core_ui_recognize_side_only">Solo il lato %1$s</string>
+    <!-- Timeline -->
+    <string name="core_ui_timeline_full">Apri a schermo intero</string>
+    <string name="core_ui_timeline_close">Chiudi</string>
+    <string name="core_ui_timeline_title_added">Cronologia degli arrivi</string>
+    <string name="core_ui_timeline_title_released">Cronologia delle uscite</string>
+    <string name="core_ui_timeline_title_purchases">Cronologia degli acquisti</string>
+    <string name="core_ui_timeline_title_listens">Cronologia degli ascolti</string>
+    <string name="core_ui_timeline_by_added">Aggiunta</string>
+    <string name="core_ui_timeline_by_released">Uscita</string>
+    <string name="core_ui_timeline_gap_added">%1$s senza nuovi arrivi</string>
+    <string name="core_ui_timeline_gap_released">%1$s senza uscite</string>
+    <string name="core_ui_timeline_gap_purchases">%1$s senza acquisti</string>
+    <string name="core_ui_timeline_gap_listens">%1$s senza ascolti</string>
+    <plurals name="core_ui_timeline_span_days">
+        <item quantity="one">%1$d giorno</item>
+        <item quantity="other">%1$d giorni</item>
+    </plurals>
+    <plurals name="core_ui_timeline_span_weeks">
+        <item quantity="one">%1$d settimana</item>
+        <item quantity="other">%1$d settimane</item>
+    </plurals>
+    <plurals name="core_ui_timeline_span_months">
+        <item quantity="one">%1$d mese</item>
+        <item quantity="other">%1$d mesi</item>
+    </plurals>
+    <plurals name="core_ui_timeline_span_years">
+        <item quantity="one">%1$d anno</item>
+        <item quantity="other">%1$d anni</item>
+    </plurals>
+    <plurals name="core_ui_timeline_undated">
+        <item quantity="one">%1$d acquisto senza data non mostrato</item>
+        <item quantity="other">%1$d acquisti senza data non mostrati</item>
+    </plurals>
+    <string name="core_ui_timeline_undated_title">Acquisti senza data</string>
+    <string name="core_ui_timeline_empty">Niente da mostrare</string>
+    <string name="core_ui_timeline_kind_gift">Regalo</string>
+    <string name="core_ui_timeline_kind_inherited">Ereditato</string>
+    <string name="core_ui_timeline_playing">In ascolto ora</string>
+    <string name="core_ui_timeline_filter_all">Tutti</string>
+    <string name="core_ui_timeline_filter_purchased">Acquistati</string>
+    <string name="core_ui_timeline_filter_gift">Regali</string>
+    <string name="core_ui_timeline_filter_inherited">Ereditati</string>
+    <string name="core_ui_timeline_times">×%1$d</string>
+    <string name="core_ui_timeline_half">½</string>
+    <string name="core_ui_timeline_today">oggi</string>
+    <string name="core_ui_timeline_removed">Disco rimosso</string>
+    <string name="core_ui_timeline_menu_open">Apri la scheda</string>
+    <string name="core_ui_timeline_menu_play">Metti su</string>
+    <string name="core_ui_includes_lastfm">Include gli ascolti di Last.fm</string>
+    <string name="core_ui_includes_lastfm_tap">Include gli ascolti di Last.fm. Tocca per toglierli da questa scheda</string>
+    <string name="core_ui_excludes_lastfm_tap">Senza gli ascolti di Last.fm. Tocca per includerli in questa scheda</string>
+    <string name="core_ui_timeline_menu_lastfm">Cerca su Last.fm</string>
+    <string name="core_ui_timeline_menu_wish_add">Aggiungi a Wish-listening</string>
+    <string name="core_ui_timeline_menu_wish_remove">Togli da Wish-listening</string>
+    <string name="core_ui_timeline_more">+%1$d</string>
+    <!-- Share a record -->
+    <string name="core_ui_share_open">Condividi il disco</string>
+    <string name="core_ui_mood_edit">Modifica l’atmosfera</string>
+    <string name="core_ui_mood_edit_title">Atmosfera del disco</string>
+    <string name="core_ui_mood_edit_hint">Scegli le atmosfere che senti in questo disco. Vale anche per le copie dello stesso disco.</string>
+    <string name="core_ui_mood_edit_corrected">Scelta tua: l’atmosfera automatica (da Discogs e MusicBrainz) non conta.</string>
+    <string name="core_ui_mood_edit_automatic">Automatica</string>
+    <string name="core_ui_mood_edit_save">Salva</string>
+    <string name="core_ui_mood_edit_cancel">Annulla</string>
+    <string name="core_ui_mood_calm">Tranquillo</string>
+    <string name="core_ui_mood_party">Festa</string>
+    <string name="core_ui_mood_melancholy">Malinconico</string>
+    <string name="core_ui_mood_energetic">Energico</string>
+    <string name="core_ui_path_from_here">Percorso da qui</string>
+    <string name="core_ui_share_title">Condividi</string>
+    <string name="core_ui_share_send">Condividi</string>
+    <string name="core_ui_share_copy">Copia l'immagine</string>
+    <string name="core_ui_share_copied">Immagine copiata negli appunti</string>
+    <string name="core_ui_share_listening">In ascolto</string>
+    <string name="core_ui_share_text">%1$s — %2$s</string>
+    <string name="core_ui_share_text_track">In ascolto: %1$s, da «%2$s» — %3$s</string>
+    <!-- Turning the record over -->
+    <string name="core_ui_change_side">Gira il disco</string>
+    <string name="core_ui_change_disc">Cambia disco</string>
+    <string name="core_ui_change_hint">Tocca quando hai fatto · riparte da solo tra %1$d s</string>
+    <string name="core_ui_change_done">Fatto</string>
+    <string name="core_ui_track_moved">Ora in ascolto: %1$s</string>
+    <string name="core_ui_radar_title">Dischi vicini</string>
+    <string name="core_ui_radar_hint">%1$d dischi della collezione hanno qualcosa in comune con questo. Tocca per esplorarli.</string>
+    <string name="core_ui_radar_loading">Cerco i dischi vicini…</string>
+    <string name="core_ui_radar_none">Nessun disco della collezione ha qualcosa in comune con questo.</string>
+    <string name="core_ui_radar_kind_players">Musicisti</string>
+    <string name="core_ui_radar_kind_technicians">Tecnici</string>
+    <string name="core_ui_radar_kind_songs">Canzoni</string>
+    <string name="core_ui_radar_kind_time">Anni</string>
+    <string name="core_ui_radar_kind_genre">Generi</string>
+</resources>

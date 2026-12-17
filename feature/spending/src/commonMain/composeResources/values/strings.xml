@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_spending_title">Schei</string>
+    <string name="feature_spending_empty">Nessun dato di acquisto: aggiungilo dalla scheda Acquisto di ogni disco.</string>
+
+    <string name="feature_spending_period_all">Sempre</string>
+    <string name="feature_spending_period_12">Ultimi 12 mesi</string>
+    <string name="feature_spending_period_this_year">Quest'anno</string>
+
+    <string name="feature_spending_kpi_spent">Speso</string>
+    <string name="feature_spending_kpi_purchases">Dischi acquistati</string>
+    <plurals name="feature_spending_kpi_free">
+        <item quantity="one">di cui %1$d a 0 €</item>
+        <item quantity="other">di cui %1$d a 0 €</item>
+    </plurals>
+    <string name="feature_spending_kpi_average">Spesa media</string>
+    <string name="feature_spending_kpi_average_note">a disco pagato</string>
+    <string name="feature_spending_kpi_value">Valore collezione</string>
+    <plurals name="feature_spending_kpi_no_value">
+        <item quantity="one">%1$d disco senza valore</item>
+        <item quantity="other">%1$d dischi senza valore</item>
+    </plurals>
+
+    <string name="feature_spending_kpi_profit">Valore meno spesa</string>
+    <plurals name="feature_spending_kpi_profit_note">
+        <item quantity="one">su %1$d disco con prezzo e valore</item>
+        <item quantity="other">su %1$d dischi con prezzo e valore</item>
+    </plurals>
+    <string name="feature_spending_kpi_profit_none">servono prezzo e valore Discogs</string>
+    <string name="feature_spending_kpi_free_tile">Dischi a 0 €</string>
+    <string name="feature_spending_kpi_gifts">Regali</string>
+    <string name="feature_spending_kpi_inherited">Ereditati</string>
+    <string name="feature_spending_kpi_most_paid">Pagato di più</string>
+    <string name="feature_spending_kpi_least_paid">Pagato di meno</string>
+    <string name="feature_spending_kpi_bargain">Maggior affare</string>
+    <string name="feature_spending_kpi_review">Da rivedere</string>
+    <string name="feature_spending_kpi_no_price">Acquisti senza prezzo</string>
+    <string name="feature_spending_kpi_shops">Negozi</string>
+    <string name="feature_spending_kpi_this_year">Speso quest'anno</string>
+    <string name="feature_spending_kpi_this_month">Speso questo mese</string>
+
+    <plurals name="feature_spending_records">
+        <item quantity="one">%1$d disco</item>
+        <item quantity="other">%1$d dischi</item>
+    </plurals>
+
+    <string name="feature_spending_trend">Spesa nel tempo</string>
+    <string name="feature_spending_by_year">Per anno</string>
+    <string name="feature_spending_by_month">Per mese</string>
+    <string name="feature_spending_trend_empty">Nessun acquisto con data in questo periodo.</string>
+    <string name="feature_spending_detail">%1$s: %2$s · %3$s</string>
+    <plurals name="feature_spending_unplaced_year">
+        <item quantity="one">%1$d acquisto senza data non è nel grafico</item>
+        <item quantity="other">%1$d acquisti senza data non sono nel grafico</item>
+    </plurals>
+    <plurals name="feature_spending_unplaced_month">
+        <item quantity="one">%1$d acquisto con data solo annuale o senza data non è nel grafico</item>
+        <item quantity="other">%1$d acquisti con data solo annuale o senza data non sono nel grafico</item>
+    </plurals>
+
+    <string name="feature_spending_bargains">Affaroni</string>
+    <string name="feature_spending_ripoffs">Fregature</string>
+    <string name="feature_spending_most_paid">Pagati di più</string>
+    <string name="feature_spending_least_paid">Pagati di meno</string>
+    <string name="feature_spending_sort_euro">In €</string>
+    <string name="feature_spending_sort_percent">In %</string>
+    <string name="feature_spending_show_all">Mostra tutti (%1$d)</string>
+    <plurals name="feature_spending_free">
+        <item quantity="one">%1$d disco a 0 € (non in classifica)</item>
+        <item quantity="other">%1$d dischi a 0 € (non in classifica)</item>
+    </plurals>
+    <string name="feature_spending_row_paid_value">%1$s → %2$s</string>
+    <string name="feature_spending_row_less">%1$d% in meno</string>
+    <string name="feature_spending_row_more">%1$d% in più</string>
+    <string name="feature_spending_percent_note_bargains">Pagato → valore Discogs per la condizione della tua copia. La percentuale è quanto hai pagato in meno rispetto a quel valore.</string>
+    <string name="feature_spending_percent_note_ripoffs">Pagato → valore Discogs per la condizione della tua copia. La percentuale è quanto hai pagato in più rispetto a quel valore.</string>
+    <string name="feature_spending_row_worth">vale %1$s</string>
+    <string name="feature_spending_row_move">%1$s → %2$s</string>
+
+    <string name="feature_spending_shops">Negozi</string>
+    <string name="feature_spending_measure_records">Dischi</string>
+    <string name="feature_spending_measure_spent">Spesa</string>
+    <string name="feature_spending_shop_share">%1$s · %2$s</string>
+    <string name="feature_spending_shop_none">Senza negozio</string>
+    <string name="feature_spending_shop_others">Altri %1$d negozi (pochi acquisti)</string>
+
+    <string name="feature_spending_bands">Fasce di spesa</string>
+    <string name="feature_spending_band_free">0 €</string>
+    <string name="feature_spending_band_range">%1$d–%2$d €</string>
+    <string name="feature_spending_band_open">%1$d € e oltre</string>
+
+    <string name="feature_spending_value_vs_spend">Valore contro spesa</string>
+    <string name="feature_spending_spent_label">Speso</string>
+    <string name="feature_spending_worth_label">Oggi valgono</string>
+    <string name="feature_spending_diff_label">Differenza</string>
+    <plurals name="feature_spending_same_records">
+        <item quantity="one">Sullo stesso disco acquistato con prezzo e valore noto</item>
+        <item quantity="other">Sugli stessi %1$d dischi acquistati con prezzo e valore noto</item>
+    </plurals>
+    <string name="feature_spending_total_value">Valore di tutta la collezione</string>
+    <string name="feature_spending_valued_note">%1$d dischi con valore Discogs, %2$d senza</string>
+
+    <string name="feature_spending_value_time">Valore nel tempo</string>
+    <string name="feature_spending_value_detail">%1$s: %2$s</string>
+    <string name="feature_spending_movers">Variazioni dall'ultimo aggiornamento</string>
+    <string name="feature_spending_movers_up">Più saliti</string>
+    <string name="feature_spending_movers_down">Più scesi</string>
+
+    <string name="feature_spending_other">Altro</string>
+    <string name="feature_spending_other_gifts">Regali</string>
+    <string name="feature_spending_other_inherited">Collezione di famiglia</string>
+    <string name="feature_spending_other_unknown">Provenienza sconosciuta</string>
+    <string name="feature_spending_other_no_price">Acquistati senza prezzo</string>
+    <string name="feature_spending_other_review">Da rivedere</string>
+    <string name="feature_spending_other_no_value">Senza valore Discogs</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+    <string name="tab_collection">Lista</string>
+    <string name="tab_stats">Ascolti</string>
+    <string name="tab_paths">Percorsi</string>
+    <string name="tab_spending">Schei</string>
+    <string name="tab_overview">Collezione</string>
+    <string name="tab_statistics">Statistiche</string>
+    <string name="tab_random">Random</string>
+</resources>

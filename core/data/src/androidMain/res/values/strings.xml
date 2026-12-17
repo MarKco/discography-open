@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_data_channel_images">Immagini dei dischi</string>
+    <string name="core_data_channel_images_description">Avanzamento del download delle immagini dei dischi importati</string>
+    <string name="core_data_images_title">Scarico le immagini dei dischi</string>
+    <string name="core_data_images_progress">%1$d di %2$d dischi</string>
+    <string name="core_data_channel_market">Prezzi Discogs</string>
+    <string name="core_data_channel_market_description">Avanzamento dell\'aggiornamento dei prezzi Discogs</string>
+    <string name="core_data_market_title">Aggiorno i prezzi Discogs</string>
+    <string name="core_data_channel_lastfm">Cronologia Last.fm</string>
+    <string name="core_data_channel_lastfm_description">Avanzamento dello scarico della cronologia da Last.fm</string>
+    <string name="core_data_lastfm_title">Scarico la cronologia da Last.fm</string>
+    <string name="core_data_lastfm_progress">%1$d di %2$d ascolti</string>
+    <string name="core_data_lastfm_count">%1$d ascolti</string>
+    <string name="core_data_lastfm_cancel">Annulla</string>
+    <string name="core_data_channel_moods">Atmosfera dei dischi</string>
+    <string name="core_data_channel_moods_description">Avanzamento del recupero dei tag da MusicBrainz</string>
+    <string name="core_data_moods_title">Recupero i tag dei dischi da MusicBrainz</string>
+    <string name="core_data_moods_progress">%1$d di %2$d dischi</string>
+    <string name="core_data_moods_cancel">Annulla</string>
+    <!-- Notifiche locali (tutte spente di default, una per evento) -->
+    <string name="core_data_channel_sync_changes">Modifiche sincronizzate</string>
+    <string name="core_data_channel_sync_changes_description">Novità arrivate da un altro dispositivo con la sincronizzazione</string>
+    <string name="core_data_channel_data_updates">Dati dei dischi</string>
+    <string name="core_data_channel_data_updates_description">Novità trovate su MusicBrainz e Discogs per i dischi aggiunti</string>
+    <string name="core_data_channel_price_updates">Prezzi Discogs aggiornati</string>
+    <string name="core_data_channel_price_updates_description">Riepilogo a fine aggiornamento dei prezzi Discogs</string>
+    <string name="core_data_channel_sync_errors">Errori di sincronizzazione</string>
+    <string name="core_data_channel_sync_errors_description">Avvisi quando la sincronizzazione non riesce</string>
+
+    <plurals name="core_data_notif_sync_title">
+        <item quantity="one">%1$s: %2$d modifica</item>
+        <item quantity="other">%1$s: %2$d modifiche</item>
+    </plurals>
+    <string name="core_data_notif_sync_unknown_device">Un altro dispositivo</string>
+    <plurals name="core_data_notif_sync_summary">
+        <item quantity="one">%1$d modifica da altri dispositivi</item>
+        <item quantity="other">%1$d modifiche da altri dispositivi</item>
+    </plurals>
+    <plurals name="core_data_notif_listens"><item quantity="one">%d ascolto</item><item quantity="other">%d ascolti</item></plurals>
+    <plurals name="core_data_notif_wishlist"><item quantity="one">%d disco in Wish-listening</item><item quantity="other">%d dischi in Wish-listening</item></plurals>
+    <plurals name="core_data_notif_purchases"><item quantity="one">%d acquisto</item><item quantity="other">%d acquisti</item></plurals>
+    <plurals name="core_data_notif_added"><item quantity="one">%d disco aggiunto</item><item quantity="other">%d dischi aggiunti</item></plurals>
+    <plurals name="core_data_notif_added_removed"><item quantity="one">%d disco tolto</item><item quantity="other">%d dischi tolti</item></plurals>
+    <plurals name="core_data_notif_removed"><item quantity="one">%d disco eliminato</item><item quantity="other">%d dischi eliminati</item></plurals>
+    <plurals name="core_data_notif_restored"><item quantity="one">%d disco ripristinato</item><item quantity="other">%d dischi ripristinati</item></plurals>
+    <plurals name="core_data_notif_quiz"><item quantity="one">%d risposta al quiz</item><item quantity="other">%d risposte al quiz</item></plurals>
+    <plurals name="core_data_notif_market"><item quantity="one">%d prezzo Discogs</item><item quantity="other">%d prezzi Discogs</item></plurals>
+    <plurals name="core_data_notif_settings"><item quantity="one">%d impostazione</item><item quantity="other">%d impostazioni</item></plurals>
+
+    <string name="core_data_notif_data_title">Dati dei dischi aggiornati</string>
+    <plurals name="core_data_notif_data_artists"><item quantity="one">%d artista: paese e dati da MusicBrainz</item><item quantity="other">%d artisti: paese e dati da MusicBrainz</item></plurals>
+    <plurals name="core_data_notif_data_dates"><item quantity="one">%d disco: data di prima uscita</item><item quantity="other">%d dischi: data di prima uscita</item></plurals>
+    <plurals name="core_data_notif_data_credits"><item quantity="one">%d disco: credits da MusicBrainz</item><item quantity="other">%d dischi: credits da MusicBrainz</item></plurals>
+    <plurals name="core_data_notif_data_main_credits"><item quantity="one">%d disco: credits dell\'edizione originale</item><item quantity="other">%d dischi: credits dell\'edizione originale</item></plurals>
+    <plurals name="core_data_notif_data_images"><item quantity="one">%d disco: immagini scaricate</item><item quantity="other">%d dischi: immagini scaricate</item></plurals>
+
+    <string name="core_data_notif_prices_title">Prezzi Discogs aggiornati</string>
+    <plurals name="core_data_notif_prices_text">
+        <item quantity="one">%1$d disco è cambiato di valore · collezione %2$s</item>
+        <item quantity="other">%1$d dischi sono cambiati di valore · collezione %2$s</item>
+    </plurals>
+    <string name="core_data_notif_prices_none">Nessun disco è cambiato di valore</string>
+
+    <string name="core_data_notif_error_title">Sincronizzazione non riuscita</string>
+    <string name="core_data_notif_error_folder">Non riesco più ad accedere alla cartella: sceglila di nuovo in Impostazioni › Sincronizzazione.</string>
+    <string name="core_data_notif_conflicts_title">Conflitto nella cartella di sincronizzazione</string>
+    <plurals name="core_data_notif_conflicts_text">
+        <item quantity="one">%d file in conflitto. Due dispositivi hanno scritto lo stesso file: guarda in Impostazioni › Sincronizzazione.</item>
+        <item quantity="other">%d file in conflitto. Due dispositivi hanno scritto lo stesso file: guarda in Impostazioni › Sincronizzazione.</item>
+    </plurals>
+    <string name="core_data_notif_error_failed">La sincronizzazione non riesce da più tentativi di fila. Controlla la cartella condivisa.</string>
+</resources>

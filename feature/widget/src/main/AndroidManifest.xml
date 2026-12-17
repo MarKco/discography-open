@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- Read-only access to the bundled cover images for the launcher (widgets). -->
+        <provider
+            android:name=".CatalogImageProvider"
+            android:authorities="${applicationId}.catalogimages"
+            android:exported="true"
+            tools:ignore="ExportedContentProvider"
+            xmlns:tools="http://schemas.android.com/tools" />
+
+        <activity
+            android:name=".grid.CoverGridConfigActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Material.NoActionBar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <receiver android:name=".random.RandomCoverWidgetReceiver" android:exported="false" android:label="@string/widget_random_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_random_info" />
+        </receiver>
+        <service
+            android:name=".grid.CoverGridWidgetService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <receiver android:name=".grid.CoverGridWidgetProvider" android:exported="false" android:label="@string/widget_grid_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_grid_info" />
+        </receiver>
+        <receiver android:name=".onthisday.OnThisDayWidgetReceiver" android:exported="false" android:label="@string/widget_on_this_day_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_on_this_day_info" />
+        </receiver>
+        <receiver android:name=".artist.ArtistOfDayWidgetReceiver" android:exported="false" android:label="@string/widget_artist_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_artist_info" />
+        </receiver>
+        <receiver android:name=".stats.StatsWidgetReceiver" android:exported="false" android:label="@string/widget_stats_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_stats_info" />
+        </receiver>
+        <receiver android:name=".recognize.RecognizeWidgetReceiver" android:exported="false" android:label="@string/widget_recognize_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_recognize_info" />
+        </receiver>
+        <receiver android:name=".latest.LatestWidgetReceiver" android:exported="false" android:label="@string/widget_latest_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_latest_info" />
+        </receiver>
+        <receiver android:name=".nowplaying.NowPlayingWidgetReceiver" android:exported="false" android:label="@string/widget_nowplaying_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_nowplaying_info" />
+        </receiver>
+        <receiver android:name=".listening.MostPlayedWidgetReceiver" android:exported="false" android:label="@string/widget_mostplayed_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_mostplayed_info" />
+        </receiver>
+        <receiver android:name=".listening.TrendWidgetReceiver" android:exported="false" android:label="@string/widget_trend_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_trend_info" />
+        </receiver>
+        <receiver android:name=".listening.ForgottenWidgetReceiver" android:exported="false" android:label="@string/widget_forgotten_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_forgotten_info" />
+        </receiver>
+        <receiver android:name=".listening.CalendarWidgetReceiver" android:exported="false" android:label="@string/widget_calendar_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_calendar_info" />
+        </receiver>
+        <receiver android:name=".listening.YearWidgetReceiver" android:exported="false" android:label="@string/widget_year_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_year_info" />
+        </receiver>
+    </application>
+</manifest>

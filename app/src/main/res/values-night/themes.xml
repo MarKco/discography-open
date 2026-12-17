@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.Discography" parent="android:Theme.Material.NoActionBar" />
+
+    <color name="splash_background">#FF17130F</color>
+</resources>

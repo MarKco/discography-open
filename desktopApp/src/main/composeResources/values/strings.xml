@@ -1,0 +1,9 @@
+<resources>
+    <string name="desktop_app_name">Discography</string>
+    <string name="desktop_menu_file">File</string>
+    <string name="desktop_menu_settings">Impostazioni…</string>
+    <string name="desktop_menu_quit">Esci</string>
+    <string name="desktop_loading">Carico il catalogo…</string>
+    <string name="desktop_catalog_missing_title">Catalogo non trovato</string>
+    <string name="desktop_catalog_missing_text">Non trovo il catalogo (catalog.json con la cartella images) in %1$s.\n\nCopia lì la cartella del catalogo, oppure indica un'altra cartella con la variabile d'ambiente DISCOGRAPHY_CATALOG e riapri l'app.</string>
+</resources>

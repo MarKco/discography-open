@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_listeningstats_least_listened">Dischi meno ascoltati</string>
+
+    <string name="feature_listeningstats_forgotten">Dimenticati</string>
+    <string name="feature_listeningstats_forgotten_more">Altri</string>
+    <string name="feature_listeningstats_never_listened">Mai ascoltato</string>
+    <string name="feature_listeningstats_last_listen">Ultimo ascolto %1$s fa</string>
+    <plurals name="feature_listeningstats_months">
+        <item quantity="one">%1$d mese</item>
+        <item quantity="other">%1$d mesi</item>
+    </plurals>
+    <plurals name="feature_listeningstats_years">
+        <item quantity="one">%1$d anno</item>
+        <item quantity="other">%1$d anni</item>
+    </plurals>
+
+    <string name="feature_listeningstats_year_title">Il tuo %1$d in vinile</string>
+    <string name="feature_listeningstats_year_totals">%1$s · %2$s</string>
+    <string name="feature_listeningstats_year_records">%1$d dischi diversi</string>
+    <string name="feature_listeningstats_year_artist">Artista: %1$s</string>
+    <string name="feature_listeningstats_year_decade">Decade: %1$s</string>
+    <string name="feature_listeningstats_year_record">Disco dell'anno</string>
+    <string name="feature_listeningstats_year_previous">Anno precedente</string>
+    <string name="feature_listeningstats_year_next">Anno successivo</string>
+
+    <string name="feature_listeningstats_curiosities">Curiosità</string>
+    <string name="feature_listeningstats_curiosity_most_listened">Il più ascoltato: %1$s (%2$s)</string>
+    <string name="feature_listeningstats_curiosity_hours">%1$s di musica dai tuoi vinili</string>
+    <string name="feature_listeningstats_curiosity_hours_streaming">%1$s di musica tra vinili e streaming</string>
+    <string name="feature_listeningstats_curiosity_artist">Artista più ascoltato: %1$s (%2$s)</string>
+    <string name="feature_listeningstats_curiosity_decade">Decade più ascoltata: %1$s</string>
+    <plurals name="feature_listeningstats_curiosity_streak">
+        <item quantity="one">Serie più lunga: %1$d giorno di fila con un disco</item>
+        <item quantity="other">Serie più lunga: %1$d giorni di fila con un disco</item>
+    </plurals>
+    <string name="feature_listeningstats_curiosity_share">Hai ascoltato il %1$d% della collezione</string>
+    <string name="feature_listeningstats_curiosity_never">Mai ascoltato, in collezione da %2$s: %1$s</string>
+
+    <string name="feature_listeningstats_anniversaries">Lo mettevi su · %1$s</string>
+    <string name="feature_listeningstats_scope_today">oggi</string>
+    <string name="feature_listeningstats_scope_week">questa settimana</string>
+    <string name="feature_listeningstats_scope_month">questo mese</string>
+    <plurals name="feature_listeningstats_listened_years_ago">
+        <item quantity="one">Lo mettevi su %1$d anno fa</item>
+        <item quantity="other">Lo mettevi su %1$d anni fa</item>
+    </plurals>
+    <plurals name="feature_listeningstats_first_listen_years_ago">
+        <item quantity="one">Primo ascolto, %1$d anno fa</item>
+        <item quantity="other">Primo ascolto, %1$d anni fa</item>
+    </plurals>
+</resources>

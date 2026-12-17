@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_kpis_title">Riquadri</string>
+    <string name="feature_kpis_hint">Scegli quali riquadri mostrare in testa alla pagina e trascina la maniglia per cambiarne l'ordine.</string>
+    <string name="feature_kpis_back">Indietro</string>
+    <string name="feature_kpis_drag">Sposta %1$s</string>
+    <string name="feature_kpis_reset">Ripristina</string>
+
+    <string name="feature_kpis_section_spending">Schei</string>
+    <string name="feature_kpis_section_overview">Collezione</string>
+    <string name="feature_kpis_section_listening">Ascolti</string>
+    <string name="feature_kpis_section_artist">Pagina artista</string>
+
+    <string name="feature_kpis_spending_spent">Speso</string>
+    <string name="feature_kpis_spending_purchases">Dischi acquistati</string>
+    <string name="feature_kpis_spending_average">Spesa media</string>
+    <string name="feature_kpis_spending_collection_value">Valore collezione</string>
+    <string name="feature_kpis_spending_profit">Valore meno spesa</string>
+    <string name="feature_kpis_spending_gifts">Regali</string>
+    <string name="feature_kpis_spending_inherited">Ereditati</string>
+    <string name="feature_kpis_spending_free">Dischi a 0 €</string>
+    <string name="feature_kpis_spending_most_paid">Pagato di più</string>
+    <string name="feature_kpis_spending_least_paid">Pagato di meno</string>
+    <string name="feature_kpis_spending_bargain">Maggior affare</string>
+    <string name="feature_kpis_spending_review">Da rivedere</string>
+    <string name="feature_kpis_spending_no_price">Acquisti senza prezzo</string>
+    <string name="feature_kpis_spending_shops">Negozi</string>
+    <string name="feature_kpis_spending_this_year">Speso quest'anno</string>
+    <string name="feature_kpis_spending_this_month">Speso questo mese</string>
+
+    <string name="feature_kpis_overview_records">Dischi</string>
+    <string name="feature_kpis_overview_artists">Artisti</string>
+    <string name="feature_kpis_overview_total_music">Musica totale</string>
+    <string name="feature_kpis_overview_average_duration">Durata media</string>
+    <string name="feature_kpis_overview_labels">Etichette</string>
+    <string name="feature_kpis_overview_tracks">Tracce</string>
+    <string name="feature_kpis_overview_average_age">Età media dei dischi</string>
+    <string name="feature_kpis_overview_longest">Disco più lungo</string>
+    <string name="feature_kpis_overview_shortest">Disco più corto</string>
+    <string name="feature_kpis_overview_oldest">Disco più vecchio</string>
+    <string name="feature_kpis_overview_newest">Disco più recente</string>
+    <string name="feature_kpis_overview_never">Mai ascoltati</string>
+    <string name="feature_kpis_overview_finish">Giorni per ascoltarli tutti</string>
+    <string name="feature_kpis_overview_average_value">Valore medio</string>
+    <string name="feature_kpis_overview_genres">Generi</string>
+    <string name="feature_kpis_overview_countries">Paesi di stampa</string>
+    <string name="feature_kpis_overview_top_decade">Decennio più presente</string>
+    <string name="feature_kpis_overview_top_artist">Artista più presente</string>
+    <string name="feature_kpis_overview_added_year">Aggiunti quest'anno</string>
+    <string name="feature_kpis_overview_weight">Peso stimato</string>
+
+    <string name="feature_kpis_listening_listens">Ascolti</string>
+    <string name="feature_kpis_listening_hours">Ore di musica</string>
+    <string name="feature_kpis_listening_records">Dischi diversi</string>
+    <string name="feature_kpis_listening_streak">Serie di giorni</string>
+    <string name="feature_kpis_listening_pace">Ascolti al giorno</string>
+    <string name="feature_kpis_listening_top_record">Disco più ascoltato</string>
+    <string name="feature_kpis_listening_top_artist">Artista più ascoltato</string>
+    <string name="feature_kpis_listening_top_decade">Decennio preferito</string>
+    <string name="feature_kpis_listening_never">Mai ascoltati</string>
+    <string name="feature_kpis_listening_best_streak">Serie record</string>
+    <string name="feature_kpis_listening_today">Ascolti oggi</string>
+    <string name="feature_kpis_listening_week">Ascolti questa settimana</string>
+
+    <string name="feature_kpis_artist_records">Dischi</string>
+    <string name="feature_kpis_artist_listens">Ascolti</string>
+    <string name="feature_kpis_artist_hours">Ore di musica</string>
+    <string name="feature_kpis_artist_share">Della collezione</string>
+    <string name="feature_kpis_artist_last">Ultimo ascolto</string>
+    <string name="feature_kpis_artist_first">Primo ascolto</string>
+    <string name="feature_kpis_artist_top_record">Disco più ascoltato</string>
+    <string name="feature_kpis_artist_value">Valore Discogs</string>
+    <string name="feature_kpis_artist_spent">Speso</string>
+    <string name="feature_kpis_artist_oldest">Disco più vecchio</string>
+    <string name="feature_kpis_artist_newest">Disco più recente</string>
+    <string name="feature_kpis_artist_credit_listens">Ascolti nei crediti</string>
+</resources>

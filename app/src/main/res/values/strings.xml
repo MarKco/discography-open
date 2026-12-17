@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Discography</string>
+    <string name="wishlist_granted">«%1$s» tolto da Wish-listening</string>
+    <string name="shortcut_collection_short">Collezione</string>
+    <string name="shortcut_collection_long">Sfoglia la collezione</string>
+    <string name="shortcut_random_short">Random</string>
+    <string name="shortcut_random_long">Un disco a caso</string>
+    <string name="shortcut_recognize_short">Riconosci</string>
+    <string name="shortcut_recognize_long">Riconosci il disco che gira</string>
+    <string name="shortcut_quiz_short">Indovina</string>
+    <string name="shortcut_quiz_long">Quiz sulla collezione</string>
+</resources>

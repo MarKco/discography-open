@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker preview of the "Riconosci" widget: a cream card with a microphone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp" android:height="80dp" android:viewportWidth="220" android:viewportHeight="80">
+    <path android:fillColor="#FFFFF1EA" android:pathData="M22,0h176a22,22 0 0 1 22,22v36a22,22 0 0 1 -22,22h-176a22,22 0 0 1 -22,-22v-36a22,22 0 0 1 22,-22z" />
+    <path android:fillColor="#FF1F1A18" android:pathData="M52,40m-24,0a24,24 0 1,1 48,0a24,24 0 1,1 -48,0" />
+    <path android:fillColor="#FFFF6B4A" android:pathData="M52,40m-9,0a9,9 0 1,1 18,0a9,9 0 1,1 -18,0" />
+    <path android:fillColor="#FF3B2A1E" android:pathData="M104,34h68v6h-68zM104,46h44v5h-44z" />
+    <path android:fillColor="#FF8C4A2F" android:pathData="M186,40m-9,0a9,9 0 1,1 18,0a9,9 0 1,1 -18,0" />
+</vector>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A record with grooves; the widget draws the cover on the label. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="#FF141218" android:pathData="M50,0a50,50 0 1,0 0.01,0z" />
+    <path android:strokeColor="#26FFFFFF" android:strokeWidth="0.5" android:fillColor="#00000000" android:pathData="M50,4a46,46 0 1,0 0.01,0z" />
+    <path android:strokeColor="#14FFFFFF" android:strokeWidth="0.5" android:fillColor="#00000000" android:pathData="M50,9a41,41 0 1,0 0.01,0z" />
+    <path android:strokeColor="#26FFFFFF" android:strokeWidth="0.5" android:fillColor="#00000000" android:pathData="M50,14a36,36 0 1,0 0.01,0z" />
+    <path android:strokeColor="#14FFFFFF" android:strokeWidth="0.5" android:fillColor="#00000000" android:pathData="M50,19a31,31 0 1,0 0.01,0z" />
+    <path android:strokeColor="#26FFFFFF" android:strokeWidth="0.5" android:fillColor="#00000000" android:pathData="M50,24a26,26 0 1,0 0.01,0z" />
+    <path android:fillColor="#10FFFFFF" android:pathData="M50,0 L62,0 L50,50z M50,100 L38,100 L50,50z" />
+</vector>

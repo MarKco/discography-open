@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_nowplaying_name">In ascolto ora</string>
+    <string name="widget_nowplaying_description">Il disco sul piatto, o uno da riscoprire da mettere su</string>
+    <string name="widget_mostplayed_name">I più ascoltati</string>
+    <string name="widget_mostplayed_description">I dischi che metti su più spesso</string>
+    <string name="widget_trend_name">Andamento ascolti</string>
+    <string name="widget_trend_description">Gli ascolti degli ultimi 12 mesi</string>
+    <string name="widget_forgotten_name">Dimenticati</string>
+    <string name="widget_forgotten_description">Dischi mai ascoltati o non ascoltati da tanto</string>
+    <string name="widget_calendar_name">Calendario ascolti</string>
+    <string name="widget_calendar_description">I giorni in cui hai messo su un disco</string>
+    <string name="widget_year_name">Il tuo anno in vinile</string>
+    <string name="widget_year_description">L\'anno in corso in ascolti, dischi e artisti</string>
+
+    <string name="widget_listening_empty">Ancora nessun ascolto: metti su un disco dall\'app</string>
+    <string name="widget_on_turntable">Sul piatto</string>
+    <string name="widget_rediscover">Da riscoprire</string>
+    <string name="widget_play">Metti su</string>
+    <string name="widget_stop">Interrompi</string>
+    <string name="widget_another">Un altro</string>
+    <string name="widget_others">Altri</string>
+    <string name="widget_minutes_left">−%1$d min</string>
+    <string name="widget_never_listened">Mai ascoltato</string>
+    <string name="widget_last_listen">Ultimo ascolto %1$s fa</string>
+    <string name="widget_in_collection_since">in collezione da %1$s</string>
+    <plurals name="widget_days">
+        <item quantity="one">%d giorno</item>
+        <item quantity="other">%d giorni</item>
+    </plurals>
+    <plurals name="widget_months">
+        <item quantity="one">%d mese</item>
+        <item quantity="other">%d mesi</item>
+    </plurals>
+    <plurals name="widget_years">
+        <item quantity="one">%d anno</item>
+        <item quantity="other">%d anni</item>
+    </plurals>
+    <string name="widget_listens_one">%1$s ascolto</string>
+    <string name="widget_listens_many">%1$s ascolti</string>
+    <string name="widget_period_30">30 giorni</string>
+    <string name="widget_period_12">12 mesi</string>
+    <string name="widget_period_all">sempre</string>
+    <string name="widget_mostplayed_title">I più ascoltati · %1$s</string>
+    <string name="widget_change_period">Cambia periodo</string>
+    <string name="widget_trend_summary">%1$d: %2$s · %3$s</string>
+    <string name="widget_calendar_streak">Serie: %1$s · record %2$s</string>
+    <string name="widget_year_title">Il tuo %1$d in vinile</string>
+    <string name="widget_year_totals">%1$s · %2$s</string>
+    <string name="widget_year_records">%1$d dischi diversi</string>
+    <string name="widget_year_artist">Artista: %1$s</string>
+    <string name="widget_year_decade">Decade: %1$s</string>
+    <string name="widget_year_record">Disco dell\'anno</string>
+    <string name="widget_decade">anni \'%1$02d</string>
+    <string name="widget_decade_2000">anni %1$d</string>
+    <plurals name="widget_listened_years_ago">
+        <item quantity="one">Lo mettevi su %1$d anno fa</item>
+        <item quantity="other">Lo mettevi su %1$d anni fa</item>
+    </plurals>
+    <plurals name="widget_first_listen_years_ago">
+        <item quantity="one">Primo ascolto, %1$d anno fa</item>
+        <item quantity="other">Primo ascolto, %1$d anni fa</item>
+    </plurals>
+    <string name="widget_stats_most_listened">Il più ascoltato: %1$s (%2$s)</string>
+    <string name="widget_stats_listening_hours">%1$s di musica dai tuoi vinili</string>
+    <string name="widget_stats_most_listened_artist">Artista più ascoltato: %1$s (%2$s)</string>
+    <string name="widget_stats_most_listened_decade">Decade più ascoltata: %1$s</string>
+    <plurals name="widget_stats_best_streak">
+        <item quantity="one">Serie più lunga: %1$d giorno di fila con un disco</item>
+        <item quantity="other">Serie più lunga: %1$d giorni di fila con un disco</item>
+    </plurals>
+    <string name="widget_stats_listened_share">Hai ascoltato il %1$d%% della collezione</string>
+    <string name="widget_stats_never_listened">Mai ascoltato, in collezione da %2$s: %1$s</string>
+</resources>
