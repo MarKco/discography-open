@@ -125,6 +125,7 @@ internal fun ListeningCard(
     recordKey: String,
     releaseId: Long,
     listens: List<Listen>,
+    loaded: Boolean,
     colors: CoverColors,
     onDelete: (Listen) -> Unit,
 ) {
@@ -153,7 +154,7 @@ internal fun ListeningCard(
                     color = colors.accent,
                 )
             }
-        } else if (listens.isEmpty()) {
+        } else if (loaded && listens.isEmpty()) {
             Text(
                 stringResource(Res.string.core_ui_never_listened),
                 style = MaterialTheme.typography.bodyMedium,

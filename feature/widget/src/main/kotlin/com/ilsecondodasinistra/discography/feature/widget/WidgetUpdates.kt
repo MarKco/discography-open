@@ -1,6 +1,9 @@
 package com.ilsecondodasinistra.discography.feature.widget
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.util.Log
 import androidx.glance.appwidget.updateAll
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
@@ -25,6 +28,7 @@ import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CancellationException
 
 /** New random cover on every "Copertina a caso" widget. */
 class RandomCoverWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
@@ -37,10 +41,24 @@ class RandomCoverWorker(context: Context, params: WorkerParameters) : CoroutineW
 /** Date-based widgets (on this day, artist of the day…) right after midnight. */
 class DailyWidgetsWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
-        WidgetUpdates.refreshAll(applicationContext)
+        // One widget that can't be drawn must not break the chain: without the next job the dated widgets stop until the app is opened.
+        try {
+            WidgetUpdates.refreshAll(applicationContext)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w("DailyWidgets", "Refresh failed", e)
+        }
         // Aimed at the next midnight again: a periodic job would drift by every late run.
         WidgetUpdates.scheduleDaily(applicationContext, replace = true)
         return Result.success()
+    }
+}
+
+/** The clock or the time zone changed: the midnight job in the queue aims at the old one, and the date may be another. */
+class TimeChangeReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action == Intent.ACTION_TIMEZONE_CHANGED || intent.action == Intent.ACTION_TIME_CHANGED) WidgetUpdates.dailyNow(context)
     }
 }
 
@@ -62,13 +80,18 @@ object WidgetUpdates {
     }
 
     /** The date-based widgets just after the next midnight; each run schedules the following one. */
-    internal fun scheduleDaily(context: Context, replace: Boolean) {
-        val untilMidnight = Duration.between(LocalDateTime.now(), LocalDate.now().plusDays(1).atStartOfDay().plusMinutes(1))
+    internal fun scheduleDaily(context: Context, replace: Boolean) =
+        enqueueDaily(context, Duration.between(LocalDateTime.now(), LocalDate.now().plusDays(1).atStartOfDay().plusMinutes(1)), replace)
+
+    /** The date-based widgets now; the run aims at the next midnight by itself. */
+    internal fun dailyNow(context: Context) = enqueueDaily(context, Duration.ZERO, replace = true)
+
+    private fun enqueueDaily(context: Context, delay: Duration, replace: Boolean) {
         WorkManager.getInstance(context).enqueueUniqueWork(
             DAILY,
             if (replace) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP,
             OneTimeWorkRequestBuilder<DailyWidgetsWorker>()
-                .setInitialDelay(untilMidnight.toMinutes(), TimeUnit.MINUTES)
+                .setInitialDelay(delay.toMinutes(), TimeUnit.MINUTES)
                 .build(),
         )
     }

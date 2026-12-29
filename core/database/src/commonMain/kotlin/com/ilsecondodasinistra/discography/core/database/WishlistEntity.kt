@@ -6,6 +6,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
+import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -42,4 +43,11 @@ interface WishlistDao {
 
     @Query("DELETE FROM wishlist")
     suspend fun deleteAll()
+
+    /** The whole list becomes [entries], in one transaction. */
+    @Transaction
+    suspend fun replaceAll(entries: List<WishlistEntity>) {
+        deleteAll()
+        insertAll(entries)
+    }
 }

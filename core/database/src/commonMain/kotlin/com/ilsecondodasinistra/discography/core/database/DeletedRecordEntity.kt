@@ -7,6 +7,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
+import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -46,4 +47,11 @@ interface DeletedRecordDao {
 
     @Query("DELETE FROM deleted_records")
     suspend fun deleteAll()
+
+    /** The removals become [records], in one transaction: losing them would bring the removed records back at the next reseed. */
+    @Transaction
+    suspend fun replaceAll(records: List<DeletedRecordEntity>) {
+        deleteAll()
+        insertAll(records)
+    }
 }

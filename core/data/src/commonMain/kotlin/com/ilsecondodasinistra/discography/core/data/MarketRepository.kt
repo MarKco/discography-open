@@ -36,16 +36,16 @@ class MarketRepository internal constructor(
 
     /** The newest snapshot of every release, by release id. */
     fun observeLatest(): Flow<Map<Long, MarketSnapshot>> =
-        snapshots.observeLatest().map { rows -> rows.associate { it.releaseId to it.toModel() } }
+        snapshots.observeLatest().map { rows -> rows.mapNotNull { it.toModel() }.associateBy { it.releaseId } }
 
     /** Every snapshot of every release (the price history), oldest first. */
     fun observeHistory(): Flow<Map<Long, List<MarketSnapshot>>> =
-        snapshots.observeAll().map { rows -> rows.map { it.toModel() }.groupBy { it.releaseId } }
+        snapshots.observeAll().map { rows -> rows.mapNotNull { it.toModel() }.groupBy { it.releaseId } }
 
     fun observeLatest(releaseId: Long): Flow<MarketSnapshot?> = snapshots.observeLatest(releaseId).map { it?.toModel() }
 
     /** Day of the newest snapshot, null before any. */
-    fun observeLastUpdate(): Flow<LocalDate?> = snapshots.observeLastDate().map { it?.let(LocalDate::parse) }
+    fun observeLastUpdate(): Flow<LocalDate?> = snapshots.observeLastDate().map { it?.let(::dayOrNull) }
 
     /** The whole price history, for a `.discography` file. */
     suspend fun backup(): List<BackupMarket> = snapshots.all().map {
@@ -99,13 +99,16 @@ class MarketRepository internal constructor(
     private fun MarketDto.toEntity() =
         MarketSnapshotEntity(releaseId, date, json.encodeToString(pricesSerializer, prices), lowestCents, forSale)
 
-    private fun MarketSnapshotEntity.toModel() = MarketSnapshot(
+    /** Null for a day that can't be read (backups restored before they were checked, folder sync): skipped rather than failing every price. */
+    private fun MarketSnapshotEntity.toModel(): MarketSnapshot? = MarketSnapshot(
         releaseId = releaseId,
-        takenAt = LocalDate.parse(takenAt),
+        takenAt = dayOrNull(takenAt) ?: return null,
         prices = json.decodeFromString(pricesSerializer, pricesJson).mapNotNull { (code, cents) ->
             MediaCondition.fromCode(code)?.let { it to cents }
         }.toMap(),
         lowestCents = lowestCents,
         forSale = forSale,
     )
+
+    private fun dayOrNull(text: String): LocalDate? = runCatching { LocalDate.parse(text) }.getOrNull()
 }

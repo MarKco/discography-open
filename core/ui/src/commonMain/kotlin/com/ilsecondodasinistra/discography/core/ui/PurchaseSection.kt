@@ -103,7 +103,9 @@ private fun ReviewFlag.label() = stringResource(
 @Composable
 internal fun PurchaseCard(record: RecordSummary, mediaCondition: String?, colors: CoverColors) {
     val actions = LocalPurchaseActions.current
-    val purchase by remember(actions, record.key) { actions.purchase(record.key) }.collectAsState(initial = null)
+    // Null until the first emission: "no purchase" must not be shown, nor edited, before it is known.
+    val loaded by remember(actions, record.key) { actions.purchase(record.key).map { LoadedPurchase(it) } }.collectAsState(initial = null)
+    val purchase = loaded?.purchase
     val shops by remember(actions) { actions.shops }.collectAsState(initial = emptyList())
     val market by remember(actions, record.releaseId) { actions.market(record.releaseId) }.collectAsState(initial = null)
     var editing by rememberSaveable { mutableStateOf(false) }
@@ -113,7 +115,7 @@ internal fun PurchaseCard(record: RecordSummary, mediaCondition: String?, colors
         title = stringResource(Res.string.core_ui_purchase_title),
         titleColor = colors.accent,
         trailing = {
-            IconButton(onClick = { editing = true }) {
+            IconButton(onClick = { editing = true }, enabled = loaded != null) {
                 Icon(Icons.Rounded.Edit, contentDescription = stringResource(Res.string.core_ui_purchase_edit))
             }
         },
@@ -121,7 +123,9 @@ internal fun PurchaseCard(record: RecordSummary, mediaCondition: String?, colors
         run {
             val p = purchase
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (p == null) {
+                if (loaded == null) {
+                    Unit
+                } else if (p == null) {
                     Text(
                         stringResource(Res.string.core_ui_purchase_none),
                         style = MaterialTheme.typography.bodyMedium,
@@ -156,9 +160,10 @@ internal fun PurchaseCard(record: RecordSummary, mediaCondition: String?, colors
             }
         }
     }
-    if (editing) {
+    val current = loaded
+    if (editing && current != null) {
         PurchaseEditSheet(
-            current = purchase,
+            current = current.purchase,
             shops = shops,
             onDismiss = { editing = false },
             onSave = { edit ->

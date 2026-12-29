@@ -96,8 +96,9 @@ fun RecordDetailContent(
 ) {
     val colors = rememberCoverColors(record.summary.cover?.path)
     val actions = LocalNowPlaying.current.actions
+    // Null until the first emission: "never listened" must not flash on a record that was.
     val listens by remember(actions, record.summary.releaseId) { actions.listens(record.summary.releaseId) }
-        .collectAsState(initial = emptyList())
+        .collectAsState<List<Listen>, List<Listen>?>(initial = null)
     val listState = rememberLazyListState()
     // Where the Ascolti card is in the list: written by DetailList while it emits the items.
     val listeningIndex = remember { ItemIndex() }
@@ -111,7 +112,8 @@ fun RecordDetailContent(
     val deletedMessage = stringResource(Res.string.core_ui_listen_deleted)
     val undoLabel = stringResource(Res.string.core_ui_undo)
     val listening = DetailListening(
-        listens = listens,
+        listens = listens.orEmpty(),
+        loaded = listens != null,
         onDelete = { listen ->
             actions.delete(listen)
             scope.launch {
@@ -172,6 +174,7 @@ fun RecordDetailContent(
 
 private class DetailListening(
     val listens: List<Listen>,
+    val loaded: Boolean,
     val onDelete: (Listen) -> Unit,
     val onCounterClick: () -> Unit,
 )
@@ -326,7 +329,7 @@ private fun DetailList(
                 DetailBlock.Purchase -> items.item(key = "purchase") { PurchaseCard(record.summary, record.mediaCondition, colors) }
                 DetailBlock.Listening -> {
                     listeningIndex.value = items.count
-                    items.item(key = "listening") { ListeningCard(record.summary.key, record.summary.releaseId, listening.listens, colors, listening.onDelete) }
+                    items.item(key = "listening") { ListeningCard(record.summary.key, record.summary.releaseId, listening.listens, listening.loaded, colors, listening.onDelete) }
                 }
                 DetailBlock.Timing -> items.item(key = "timing") { RecordTimingCard(listening.listens, colors) }
                 DetailBlock.Radar -> items.item(key = "radar") { RadarMiniCard(record.summary.releaseId, colors) }

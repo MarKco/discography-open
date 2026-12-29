@@ -371,8 +371,8 @@ class AddedRecordsRepository internal constructor(
     /** Applies the removals of a backup: "Sostituisci" swaps the current ones, "Unisci" adds to them. */
     suspend fun restoreDeleted(items: List<BackupDeleted>, replace: Boolean) = withContext(NonCancellable) {
         val had = deleted.all().isNotEmpty()
-        if (replace) deleted.deleteAll()
-        deleted.insertAll(items.map { DeletedRecordEntity(it.key, it.releaseId, it.dateAdded, it.deletedAt, it.title, it.artist, it.coverThumbPath) })
+        val records = items.map { DeletedRecordEntity(it.key, it.releaseId, it.dateAdded, it.deletedAt, it.title, it.artist, it.coverThumbPath) }
+        if (replace) deleted.replaceAll(records) else deleted.insertAll(records)
         if (items.isNotEmpty() || (replace && had)) seeder.reseed()
     }
 

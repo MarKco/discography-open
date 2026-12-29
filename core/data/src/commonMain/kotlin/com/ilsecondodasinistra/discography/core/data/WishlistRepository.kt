@@ -52,7 +52,7 @@ class WishlistRepository internal constructor(
 
     /** "Unisci" keeps the date of the entries already there; "Sostituisci" swaps the whole list. */
     suspend fun restore(items: List<BackupWishlist>, replace: Boolean) {
-        if (replace) dao.deleteAll()
-        dao.insertAll(items.map { WishlistEntity(it.releaseId, it.addedAt) })
+        val entries = items.map { WishlistEntity(it.releaseId, it.addedAt) }
+        if (replace) dao.replaceAll(entries) else dao.insertAll(entries)
     }
 }

@@ -19,7 +19,7 @@ class KmpLibraryConventionPlugin : Plugin<Project> {
         extensions.configure<KotlinMultiplatformExtension> {
             targets.withType(KotlinMultiplatformAndroidLibraryTarget::class.java).configureEach {
                 namespace = "com.ilsecondodasinistra.discography" + path.replace(':', '.').replace('-', '_')
-                compileSdk = COMPILE_SDK
+                compileSdk { version = release(COMPILE_SDK) { minorApiLevel = COMPILE_SDK_MINOR } }
                 minSdk = MIN_SDK
                 compilerOptions.jvmTarget.set(JvmTarget.JVM_17)
             }

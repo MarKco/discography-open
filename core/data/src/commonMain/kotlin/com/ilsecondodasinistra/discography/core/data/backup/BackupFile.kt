@@ -4,6 +4,7 @@ import com.ilsecondodasinistra.discography.core.catalog.ArtistDto
 import com.ilsecondodasinistra.discography.core.catalog.RecordDto
 import com.ilsecondodasinistra.discography.core.database.ListenEntity
 import com.ilsecondodasinistra.discography.core.data.listening.ListenWeight
+import java.time.LocalDate
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -202,6 +203,9 @@ object BackupCodec {
         if (file.version > BackupFile.VERSION) throw InvalidBackupException("Unsupported version ${file.version}")
         val invalid = file.listens.firstOrNull { it.weight !in setOf(ListenWeight.FULL, ListenWeight.HALF) || it.durationMs < 0 }
         if (invalid != null) throw InvalidBackupException("Invalid listen at ${invalid.startedAt}")
-        return file
+        // A price with an impossible day is left out: stored, it would make every screen with the prices fail.
+        return file.copy(market = file.market.filter { isDay(it.date) })
     }
+
+    private fun isDay(text: String) = runCatching { LocalDate.parse(text) }.isSuccess
 }

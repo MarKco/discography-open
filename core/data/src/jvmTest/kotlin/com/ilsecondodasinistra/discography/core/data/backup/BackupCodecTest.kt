@@ -44,6 +44,13 @@ class BackupCodecTest {
     }
 
     @Test
+    fun `prices with an impossible day are left out`() {
+        val good = BackupMarket(releaseId = 42, date = "2026-10-01", lowestCents = 900)
+        val bad = listOf("2026-13-45", "", "yesterday").map { good.copy(date = it) }
+        assertEquals(listOf(good), BackupCodec.decode(BackupCodec.encode(file.copy(market = bad + good))).market)
+    }
+
+    @Test
     fun `version 1 files have no added records`() {
         val v1 = """{"format": "discography-listens", "version": 1, "exportedAt": "2026-10-02T15:00:00Z", "listens": []}"""
         val decoded = BackupCodec.decode(v1)
