@@ -66,6 +66,14 @@ class DemoListensReceiver : BroadcastReceiver() {
                     entryPoint.nowPlaying().play(record, System.currentTimeMillis(), session.elapsedMs, session, recognized = true)
                     return@launch
                 }
+                // `--es play <recordKey> [--ei sideEndsIn <seconds>]`: the record put on by hand, so long ago that its first side ends in that many seconds.
+                intent.getStringExtra("play")?.let { key ->
+                    val record = entryPoint.collection().observeRecord(key).first() ?: return@launch
+                    val sideEnd = RecordPosition.wholeSession(record)?.tracks?.zipWithNext()?.firstOrNull { (a, b) -> b.startMs > a.startMs + a.durationMs }?.first
+                    val elapsed = sideEnd?.let { it.startMs + it.durationMs - intent.getIntExtra("sideEndsIn", 60) * 1_000L } ?: 0L
+                    entryPoint.nowPlaying().play(record, System.currentTimeMillis(), elapsed)
+                    return@launch
+                }
                 val random = Random(33)
                 val keys = entryPoint.collection().recordKeys().shuffled(random)
                 // A few favourites listened often, a long tail listened once or twice.

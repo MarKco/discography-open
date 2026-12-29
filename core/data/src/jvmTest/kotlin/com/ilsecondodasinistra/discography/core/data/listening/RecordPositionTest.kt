@@ -123,6 +123,19 @@ class RecordPositionTest {
     }
 
     @Test
+    fun aRecordPutOnByHandHasSidesOnlyWhenEveryTrackHasATime() {
+        val s = RecordPosition.wholeSession(lp)
+        assertEquals(listOf("A1", "A2", "B1", "B2"), s?.tracks?.map { it.position })
+        assertEquals(9 * minute + SIDE_CHANGE_MS, s?.tracks?.get(2)?.startMs)
+        assertEquals(0L, s?.elapsedMs)
+        assertNull(RecordPosition.wholeSession(record(a1, track("B1", "Tre", null))))
+        // Nothing to turn over.
+        assertNull(RecordPosition.wholeSession(record(a1, a2)))
+        assertNull(RecordPosition.wholeSession(record(track("1", "Uno", "3:00"), track("2", "Due", "3:00"))))
+        assertNull(RecordPosition.wholeSession(record()))
+    }
+
+    @Test
     fun onlyTheRecognisedSideIsASessionWhenAsked() {
         val s = RecordPosition.sideSession(lp, b2, 10_000, wholeRecord = false)
         assertEquals(10 * minute, s.durationMs)

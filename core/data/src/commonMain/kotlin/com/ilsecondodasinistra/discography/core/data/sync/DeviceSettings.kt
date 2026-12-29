@@ -92,7 +92,7 @@ internal class DeviceSettings(
             "tabOrder", "detailOrder", "statsTab", "pathsTab", "spendingTab", "overviewTab", "groupStats",
             "spendingKpis", "overviewKpis", "listeningKpis", "artistKpis",
             "collapsedCards", "radarCards", "lyricsFontStep", "lyricsTranslationFontStep",
-            "crateHaptics", "listeningNotification", "notificationCountdown", "nowPlayingLogo", "liveBadge", "spotifyButton", "spotifyAutoPlay", "songRecognition", "lastfmInStats", "lastfmEnabled",
+            "crateHaptics", "listeningNotification", "notificationCountdown", "flipReminder", "nowPlayingLogo", "liveBadge", "spotifyButton", "spotifyAutoPlay", "songRecognition", "lastfmInStats", "lastfmEnabled",
         )
 
         private const val ON_OPEN = "sync.onOpen"

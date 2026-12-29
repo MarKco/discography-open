@@ -103,4 +103,25 @@
     <string name="feature_collection_wishlist_added_ago">Aggiunto %1$s</string>
     <string name="feature_collection_wishlist_remove">Togli dalla lista</string>
     <string name="feature_collection_wishlist_play">Metti su</string>
+    <string name="feature_collection_sort_color">Colore</string>
+    <string name="feature_collection_wall">Muro di copertine</string>
+    <string name="feature_collection_wall_title">Muro</string>
+    <string name="feature_collection_wall_back">Indietro</string>
+    <string name="feature_collection_wall_share">Condividi il poster</string>
+    <string name="feature_collection_wall_copy">Copia il poster</string>
+    <string name="feature_collection_wall_copied">Poster copiato negli appunti</string>
+    <string name="feature_collection_wall_poster">Il mio muro di dischi</string>
+    <string name="feature_collection_wall_reading">Leggo i colori delle copertine…</string>
+    <string name="feature_collection_wall_tile">Muro di copertine ordinato per colore</string>
+    <string name="feature_collection_color_pink">Rosa</string>
+    <string name="feature_collection_color_red">Rosso</string>
+    <string name="feature_collection_color_orange">Arancio</string>
+    <string name="feature_collection_color_yellow">Giallo</string>
+    <string name="feature_collection_color_green">Verde</string>
+    <string name="feature_collection_color_light_blue">Azzurro</string>
+    <string name="feature_collection_color_blue">Blu</string>
+    <string name="feature_collection_color_violet">Viola</string>
+    <string name="feature_collection_color_white">Chiaro</string>
+    <string name="feature_collection_color_grey">Grigio</string>
+    <string name="feature_collection_color_black">Scuro</string>
 </resources>

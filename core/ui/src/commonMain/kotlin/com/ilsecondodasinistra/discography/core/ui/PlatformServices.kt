@@ -50,6 +50,9 @@ internal class CoverPixels(val width: Int, val height: Int, val argb: IntArray)
 
 internal expect fun Image.toCoverPixels(): CoverPixels
 
+/** The decoded image as something Compose can draw. */
+internal expect fun Image.toCoverBitmap(): androidx.compose.ui.graphics.ImageBitmap
+
 /** Android: a software bitmap, so its pixels can be read. Nothing to do elsewhere. */
 internal expect fun ImageRequest.Builder.withoutHardwareBitmap(): ImageRequest.Builder
 

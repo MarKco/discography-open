@@ -33,6 +33,10 @@ import com.ilsecondodasinistra.discography.feature.listeningstats.generated.reso
 import com.ilsecondodasinistra.discography.feature.listeningstats.generated.resources.feature_listeningstats_curiosities
 import com.ilsecondodasinistra.discography.feature.listeningstats.generated.resources.feature_listeningstats_anniversaries
 import com.ilsecondodasinistra.discography.feature.listeningstats.generated.resources.Res
+import com.ilsecondodasinistra.discography.feature.listeningstats.generated.resources.feature_listeningstats_story_open
+import com.ilsecondodasinistra.discography.feature.listeningstats.generated.resources.feature_listeningstats_story_other
+import com.ilsecondodasinistra.discography.core.model.StorySpan
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -48,6 +52,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.AutoStories
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -115,7 +121,7 @@ private const val FORGOTTEN_SLOTS = 4
 
 /** "Il tuo 2026 in vinile", with arrows to the years that have listens. */
 @Composable
-internal fun YearCard(year: YearInVinyl, onYear: (Int) -> Unit, onRecordClick: (String) -> Unit) {
+internal fun YearCard(year: YearInVinyl, onYear: (Int) -> Unit, onRecordClick: (String) -> Unit, onStory: (StorySpan) -> Unit, onOtherSpan: () -> Unit) {
     val older = year.years.filter { it < year.year }.maxOrNull()
     val newer = year.years.filter { it > year.year }.minOrNull()
     Card("year", stringResource(Res.string.feature_listeningstats_year_title, year.year)) {
@@ -136,6 +142,18 @@ internal fun YearCard(year: YearInVinyl, onYear: (Int) -> Unit, onRecordClick: (
         Detail(stringResource(Res.string.feature_listeningstats_year_records, year.kpis.records))
         year.topArtist?.let { Detail(stringResource(Res.string.feature_listeningstats_year_artist, it)) }
         year.decade?.let { Detail(stringResource(Res.string.feature_listeningstats_year_decade, decadeText(it))) }
+        if (year.hasStory) {
+            Spacer(Modifier.height(12.dp))
+            // The second button goes under the first where the two don't fit side by side.
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { onStory(StorySpan.Year(year.year)) }) {
+                    Icon(Icons.Rounded.AutoStories, null, Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(Res.string.feature_listeningstats_story_open))
+                }
+                TextButton(onClick = onOtherSpan) { Text(stringResource(Res.string.feature_listeningstats_story_other)) }
+            }
+        }
         year.topRecord?.let { top ->
             Spacer(Modifier.height(12.dp))
             Text(
@@ -260,6 +278,6 @@ private fun elapsedText(from: LocalDate, today: LocalDate): String {
 }
 
 @Composable
-private fun decadeText(decade: Int): String =
+internal fun decadeText(decade: Int): String =
     if (decade >= 2000) stringResource(Res.string.feature_listeningstats_decade_2000, decade)
     else stringResource(Res.string.feature_listeningstats_decade, (decade % 100).toString().padStart(2, '0'))

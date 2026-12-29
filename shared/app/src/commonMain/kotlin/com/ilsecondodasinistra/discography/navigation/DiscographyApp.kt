@@ -76,6 +76,7 @@ import com.ilsecondodasinistra.discography.WishlistViewModel
 import com.ilsecondodasinistra.discography.core.designsystem.component.LocalHazeState
 import com.ilsecondodasinistra.discography.core.designsystem.component.glass
 import com.ilsecondodasinistra.discography.core.model.HomeTab
+import com.ilsecondodasinistra.discography.core.model.StorySpan
 import com.ilsecondodasinistra.discography.core.model.KpiScreen
 import com.ilsecondodasinistra.discography.core.ui.LocalNowPlaying
 import com.ilsecondodasinistra.discography.core.ui.LocalPurchaseActions
@@ -90,6 +91,8 @@ import com.ilsecondodasinistra.discography.core.ui.LocalCreditLookup
 import com.ilsecondodasinistra.discography.feature.artist.ArtistKey
 import com.ilsecondodasinistra.discography.feature.artist.artistEntry
 import com.ilsecondodasinistra.discography.feature.collection.CollectionScreen
+import com.ilsecondodasinistra.discography.feature.collection.WallKey
+import com.ilsecondodasinistra.discography.feature.collection.wallEntry
 import com.ilsecondodasinistra.discography.feature.collection.WishlistKey
 import com.ilsecondodasinistra.discography.feature.collection.wishlistEntry
 import com.ilsecondodasinistra.discography.feature.detail.DetailKey
@@ -104,6 +107,8 @@ import com.ilsecondodasinistra.discography.feature.listeningstats.ListeningStats
 import com.ilsecondodasinistra.discography.feature.overview.OverviewTab
 import com.ilsecondodasinistra.discography.feature.spending.SpendingTab
 import com.ilsecondodasinistra.discography.feature.listeningstats.TrendKey
+import com.ilsecondodasinistra.discography.feature.listeningstats.VinylStoryKey
+import com.ilsecondodasinistra.discography.feature.listeningstats.vinylStoryEntry
 import com.ilsecondodasinistra.discography.feature.listeningstats.listeningHistoryEntry
 import com.ilsecondodasinistra.discography.feature.listeningstats.trendEntry
 import com.ilsecondodasinistra.discography.feature.listeningstats.listeningStatsEntry
@@ -170,6 +175,8 @@ fun DiscographyApp(
             DeepLinkTarget.Trend -> backStack.add(TrendKey)
             is DeepLinkTarget.Path -> backStack.add(PathKey(startRelease = target.release, showFilters = true))
             is DeepLinkTarget.Radar -> backStack.add(RadarKey(target.release))
+            is DeepLinkTarget.VinylStory -> backStack.add(VinylStoryKey(target.span.encode(), target.slide))
+            DeepLinkTarget.Wall -> backStack.add(WallKey())
             DeepLinkTarget.Settings -> backStack.add(SettingsKey())
             is DeepLinkTarget.Tab -> requestedTab = target.tab
             is DeepLinkTarget.Quiz -> backStack.add(QuizKey(autoStart = target.start))
@@ -316,8 +323,10 @@ fun DiscographyApp(
                                 backStack.add(PathKey(genre = genres.joinToString("|"), moods = moods.joinToString(",") { it.name }))
                             },
                             onTrendClick = { backStack.add(TrendKey) },
+                            onVinylStoryClick = { backStack.add(VinylStoryKey(it.encode())) },
                             onAddClick = { backStack.add(AddReleaseKey()) },
                             onWishlistClick = { backStack.add(WishlistKey) },
+                            onWallClick = { backStack.add(WallKey(it)) },
                             onQuizClick = { backStack.add(QuizKey()) },
                             onLyricsSearchClick = { backStack.add(com.ilsecondodasinistra.discography.feature.detail.LyricsSearchKey()) },
                             requestedTab = requestedTab,
@@ -387,13 +396,16 @@ fun DiscographyApp(
                         onKpiSettings = { backStack.add(KpisKey(KpiScreen.Listening)) },
                         onHistoryClick = { backStack.add(ListeningHistoryKey(it.encode())) },
                         onTrendClick = { backStack.add(TrendKey) },
+                        onVinylStoryClick = { backStack.add(VinylStoryKey(it.encode())) },
                     )
                     trendEntry(onBack = onBack)
+                    vinylStoryEntry(onBack = onBack)
                     listeningHistoryEntry(onBack = onBack, onRecordClick = openRecord)
                     entry<TimelineKey> { key ->
                         TimelineScreen(key, koinViewModel(parameters = { org.koin.core.parameter.parametersOf(key.kind) }), onBack, openRecord)
                     }
                     kpisEntry(onBack = onBack)
+                    wallEntry(onBack = onBack, onRecordClick = openRecord)
                     wishlistEntry(onBack = onBack, onRecordClick = openRecord, onArtistClick = openArtist)
                 },
             )
@@ -443,8 +455,10 @@ private fun HomeScreen(
     onPathOpen: (Long, String) -> Unit,
     onPathInside: (genres: List<String>, moods: List<com.ilsecondodasinistra.discography.core.model.Mood>) -> Unit,
     onTrendClick: () -> Unit,
+    onVinylStoryClick: (StorySpan) -> Unit,
     onAddClick: () -> Unit,
     onWishlistClick: () -> Unit,
+    onWallClick: (List<String>) -> Unit,
     onQuizClick: () -> Unit,
     onLyricsSearchClick: () -> Unit,
     onArtistClick: (Long) -> Unit,
@@ -506,6 +520,7 @@ private fun HomeScreen(
                             onSettingsClick = onSettingsClick,
                             onAddClick = onAddClick,
                             onWishlistClick = onWishlistClick,
+                            onWallClick = onWallClick,
                             onQuizClick = onQuizClick,
                             onLyricsSearchClick = onLyricsSearchClick,
                             contentPadding = padding,
@@ -524,6 +539,7 @@ private fun HomeScreen(
                             onKpiSettings = { onKpiSettings(KpiScreen.Listening) },
                             onHistoryClick = onHistoryClick,
                             onTrendClick = onTrendClick,
+                            onVinylStoryClick = onVinylStoryClick,
                             contentPadding = padding,
                         )
                         HomeTab.Spending -> SpendingTab(
@@ -597,6 +613,7 @@ private fun navConfiguration() = SavedStateConfiguration {
             subclass(ArtistKey::class)
             subclass(AddReleaseKey::class)
             subclass(WishlistKey::class)
+            subclass(WallKey::class)
             subclass(QuizKey::class)
             subclass(QuizHistoryKey::class)
             subclass(QuizSettingsKey::class)
@@ -606,6 +623,7 @@ private fun navConfiguration() = SavedStateConfiguration {
             subclass(RadarKey::class)
             subclass(ListeningStatsKey::class)
             subclass(TrendKey::class)
+            subclass(VinylStoryKey::class)
             subclass(TimelineKey::class)
             subclass(ListeningHistoryKey::class)
             subclass(com.ilsecondodasinistra.discography.feature.listeningstats.RecognitionHistoryKey::class)

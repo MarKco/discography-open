@@ -1,6 +1,7 @@
 package com.ilsecondodasinistra.discography.core.notifications
 
 import android.Manifest
+import android.app.ActivityManager
 import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationChannel
@@ -85,7 +86,10 @@ class NowPlayingNotifier internal constructor(
     override suspend fun onNowPlayingChanged(nowPlaying: NowPlaying?) = lock.withLock {
         current = nowPlaying
         known = true
+        // Whatever changed (another record, the side already turned, the end), the reminder on screen is about the past.
+        cancelChange()
         if (nowPlaying == null) {
+            alarms.cancel(receiverIntent(NowPlayingReceiver.ACTION_CHANGE))
             alarms.cancel(receiverIntent(NowPlayingReceiver.ACTION_FINISH))
             alarms.cancel(receiverIntent(NowPlayingReceiver.ACTION_TICK))
             notifications.cancel(NOTIFICATION_ID)
@@ -120,11 +124,13 @@ class NowPlayingNotifier internal constructor(
     private suspend fun show(nowPlaying: NowPlaying?, now: Long) {
         if (nowPlaying == null || now >= nowPlaying.endsAt) {
             alarms.cancel(receiverIntent(NowPlayingReceiver.ACTION_TICK))
+            alarms.cancel(receiverIntent(NowPlayingReceiver.ACTION_CHANGE))
             notifications.cancel(NOTIFICATION_ID)
             return
         }
         alarms.set(AlarmManager.RTC, now + TICK_MS, receiverIntent(NowPlayingReceiver.ACTION_TICK, scheduledAt = now + TICK_MS))
         val prefs = preferences.preferences.first()
+        remindChange(nowPlaying, now, prefs.flipReminder)
         val enabled = prefs.listeningNotification
         if (!enabled || !canNotify()) {
             notifications.cancel(NOTIFICATION_ID)
@@ -135,6 +141,82 @@ class NowPlayingNotifier internal constructor(
         if (!power.isInteractive && notifications.activeNotifications.any { it.id == NOTIFICATION_ID }) return
         ensureChannel()
         notifications.notify(NOTIFICATION_ID, build(nowPlaying, now, prefs.notificationCountdown))
+    }
+
+    /**
+     * Posts "Gira il disco" when a side has just ended, once per change, and sets the alarm for the next one. Called at every refresh too, so a tick that comes
+     * right before a late alarm doesn't lose the reminder. With the app on screen its own bar asks, no notification is needed.
+     */
+    private suspend fun remindChange(playing: NowPlaying, now: Long, enabled: Boolean) {
+        val alarm = receiverIntent(NowPlayingReceiver.ACTION_CHANGE)
+        val next = playing.nextChangeStart(now)
+        when {
+            !enabled || next == null -> alarms.cancel(alarm)
+            alarms.canScheduleExactAlarms() ->
+                alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, alarm)
+            else -> alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, alarm)
+        }
+        if (!enabled) {
+            cancelChange()
+            return
+        }
+        val index = playing.recentChangeIndex(now, CHANGE_RECENT_MS) ?: return
+        val id = "${playing.startedAt}:$index"
+        if (dismissed.getString(KEY_REMINDED, null) == id) return
+        dismissed.edit().putString(KEY_REMINDED, id).apply()
+        if (appOnScreen() || !canNotify()) return
+        ensureChangeChannel()
+        notifications.notify(CHANGE_ID, buildChange(playing, index))
+    }
+
+    private suspend fun buildChange(playing: NowPlaying, index: Int): Notification {
+        val track = playing.side[index]
+        val done = PendingIntent.getBroadcast(
+            context,
+            CHANGE_ID,
+            Intent(context, NowPlayingReceiver::class.java).setAction(NowPlayingReceiver.ACTION_CHANGE_DONE)
+                .putExtra(NowPlayingReceiver.EXTRA_STARTED_AT, playing.startedAt)
+                .putExtra(NowPlayingReceiver.EXTRA_INDEX, index),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        return Notification.Builder(context, CHANGE_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_notification_vinyl)
+            .setContentTitle(context.getString(if (playing.isDiscChange(index)) R.string.core_notifications_flip_disc else R.string.core_notifications_flip_side))
+            .setContentText(context.getString(R.string.core_notifications_flip_text, playing.title, track.position, track.title))
+            .setLargeIcon(cover(playing.coverPath))
+            .setAutoCancel(true)
+            .setCategory(Notification.CATEGORY_REMINDER)
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
+            .setTimeoutAfter(CHANGE_TIMEOUT_MS)
+            .setContentIntent(openRecord(playing.instanceKey))
+            .addAction(
+                Notification.Action.Builder(
+                    Icon.createWithResource(context, R.drawable.ic_notification_vinyl),
+                    context.getString(R.string.core_notifications_action_flipped),
+                    done,
+                ).build(),
+            )
+            .build()
+    }
+
+    fun cancelChange() = notifications.cancel(CHANGE_ID)
+
+    /** The app is what the user is looking at (a process that only runs a receiver has a lower importance). */
+    private fun appOnScreen(): Boolean {
+        val state = ActivityManager.RunningAppProcessInfo().also(ActivityManager::getMyMemoryState)
+        return power.isInteractive && state.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
+    }
+
+    /** A channel of its own, with sound: unlike "In ascolto" this one is meant to be noticed, and can be silenced alone. */
+    private fun ensureChangeChannel() {
+        if (notifications.getNotificationChannel(CHANGE_CHANNEL_ID) != null) return
+        notifications.createNotificationChannel(
+            NotificationChannel(CHANGE_CHANNEL_ID, context.getString(R.string.core_notifications_channel_flip), NotificationManager.IMPORTANCE_HIGH).apply {
+                description = context.getString(R.string.core_notifications_channel_flip_description)
+                enableVibration(true)
+                setShowBadge(false)
+            },
+        )
     }
 
     /** "Prossimo nel percorso: X" with a Metti su button, when the record that just ended is the last one played of the path in progress. */
@@ -281,6 +363,13 @@ class NowPlayingNotifier internal constructor(
         const val CHANNEL_ID = "now_playing"
         const val NOTIFICATION_ID = 33
         const val NEXT_ID = 34
+        const val CHANGE_ID = 35
+        const val CHANGE_CHANNEL_ID = "flip_record"
+
+        /** A reminder that comes later than this after the side ended is not worth posting. */
+        const val CHANGE_RECENT_MS = 120_000L
+        const val CHANGE_TIMEOUT_MS = 10 * 60_000L
+        const val KEY_REMINDED = "reminded_change"
         const val ENDED_SLACK_MS = 120_000L
         const val KEY_ENDS_AT = "ends_at"
         const val KEY_RELEASE = "release_id"

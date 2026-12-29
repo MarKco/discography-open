@@ -1,6 +1,7 @@
 package com.ilsecondodasinistra.discography.feature.widget
 
 import com.ilsecondodasinistra.discography.core.model.DeepLinkTarget
+import com.ilsecondodasinistra.discography.core.model.StorySpan
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -45,7 +46,9 @@ object WidgetDeepLink {
             "artist" -> value?.toLongOrNull()?.let { DeepLinkTarget.Artist(it) }
             "home" -> DeepLinkTarget.Home
             "stats" -> DeepLinkTarget.Stats
+            "wall" -> DeepLinkTarget.Wall
             "trend" -> DeepLinkTarget.Trend
+            "story" -> value?.let(StorySpan::decode)?.let { DeepLinkTarget.VinylStory(it, uri.pathSegments.getOrNull(1)?.toIntOrNull()) }
             "tab" -> HomeTab.entries.firstOrNull { it.name.equals(value, ignoreCase = true) }?.let { DeepLinkTarget.Tab(it) }
             "quiz" -> DeepLinkTarget.Quiz(start = value == "start")
             "recognize" -> DeepLinkTarget.Recognize

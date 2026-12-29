@@ -2,6 +2,12 @@ package com.ilsecondodasinistra.discography.feature.collection
 
 import com.ilsecondodasinistra.discography.core.ui.rememberScrollHide
 import com.ilsecondodasinistra.discography.feature.collection.generated.resources.feature_collection_wishlist
+import com.ilsecondodasinistra.discography.feature.collection.generated.resources.feature_collection_wall
+import com.ilsecondodasinistra.discography.feature.collection.generated.resources.feature_collection_sort_color
+import com.ilsecondodasinistra.discography.core.ui.rememberToneMeasuring
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LinearProgressIndicator
 import com.ilsecondodasinistra.discography.feature.collection.generated.resources.feature_collection_view_grid
 import com.ilsecondodasinistra.discography.feature.collection.generated.resources.feature_collection_view_crate
 import com.ilsecondodasinistra.discography.feature.collection.generated.resources.feature_collection_view_coverflow
@@ -154,6 +160,8 @@ fun CollectionScreen(
     onWishlistClick: () -> Unit,
     onQuizClick: () -> Unit,
     onLyricsSearchClick: () -> Unit,
+    /** The wall of covers with these records (empty = the whole collection). */
+    onWallClick: (keys: List<String>) -> Unit,
     contentPadding: PaddingValues,
     scrollToTop: Flow<Unit> = emptyFlow(),
     /** A genre or style chip of the detail asked for the list filtered on it; [onGenreRequestHandled] clears the request. */
@@ -163,6 +171,8 @@ fun CollectionScreen(
     onGenreRequestHandled: () -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val toneProgress = rememberToneMeasuring(state.untoned, viewModel::onTonesMeasured)
+    val openWall = { onWallClick(if (state.items.size == state.total) emptyList() else state.items.map { it.record.key }) }
     LaunchedEffect(requestedGenre) {
         val genre = requestedGenre ?: return@LaunchedEffect
         viewModel.showOnlyGenre(genre)
@@ -214,6 +224,8 @@ fun CollectionScreen(
             query = viewModel.query,
             onClearQuery = viewModel::clearQuery,
             onSortSelected = viewModel::onSortSelected,
+            onWallClick = openWall,
+            toneProgress = toneProgress,
             onViewModeSelected = {
                 focusManager.clearFocus()
                 viewModel.onViewModeSelected(it)
@@ -272,6 +284,15 @@ fun CollectionScreen(
                     Icon(Icons.Rounded.Shuffle, stringResource(Res.string.feature_collection_reshuffle))
                 }
             }
+            AnimatedVisibility(
+                visible = state.preferences.sortOrder.field == SortField.Color && state.items.isNotEmpty(),
+                enter = scaleIn() + fadeIn(),
+                exit = scaleOut() + fadeOut(),
+            ) {
+                FloatingActionButton(onClick = openWall, modifier = Modifier.slideAwayWhenScrolled(fabHide.visible)) {
+                    Icon(Icons.Rounded.Palette, stringResource(Res.string.feature_collection_wall))
+                }
+            }
         }
     }
     if (showFilters) {
@@ -304,6 +325,9 @@ private fun CollectionHeader(
     query: TextFieldState,
     onClearQuery: () -> Unit,
     onSortSelected: (SortField) -> Unit,
+    onWallClick: () -> Unit,
+    /** How far the reading of the covers' colours is, null when there is nothing to read. */
+    toneProgress: Float?,
     onViewModeSelected: (ViewMode) -> Unit,
     onFiltersClick: () -> Unit,
     onSettingsClick: () -> Unit,
@@ -357,7 +381,7 @@ private fun CollectionHeader(
                     }
                 }
             }
-            SortMenu(state.preferences.sortOrder, onSortSelected)
+            SortMenu(state.preferences.sortOrder, onSortSelected, onWallClick = onWallClick.takeIf { state.items.isNotEmpty() })
             BadgedBox(
                 badge = {
                     if (state.filter.activeCount > 0) Badge { Text("${state.filter.activeCount}") }
@@ -431,6 +455,7 @@ private fun CollectionHeader(
                 Icon(Icons.Rounded.Add, stringResource(Res.string.feature_collection_add))
             }
         }
+        toneProgress?.let { LinearProgressIndicator(progress = { it }, modifier = Modifier.fillMaxWidth()) }
     }
 }
 
@@ -468,7 +493,7 @@ private fun ViewMode.iconAndLabel(): Pair<ImageVector, String> = when (this) {
 }
 
 @Composable
-private fun SortMenu(order: SortOrder, onSortSelected: (SortField) -> Unit) {
+private fun SortMenu(order: SortOrder, onSortSelected: (SortField) -> Unit, onWallClick: (() -> Unit)?) {
     var expanded by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { expanded = true }) {
@@ -499,6 +524,17 @@ private fun SortMenu(order: SortOrder, onSortSelected: (SortField) -> Unit) {
                     },
                 )
             }
+            onWallClick?.let { open ->
+                HorizontalDivider()
+                DropdownMenuItem(
+                    text = { Text(stringResource(Res.string.feature_collection_wall)) },
+                    leadingIcon = { Icon(Icons.Rounded.Palette, null) },
+                    onClick = {
+                        expanded = false
+                        open()
+                    },
+                )
+            }
         }
     }
 }
@@ -517,6 +553,7 @@ internal fun SortField.label(): String = stringResource(
         SortField.PurchaseDate -> Res.string.feature_collection_sort_purchase_date
         SortField.MarketValue -> Res.string.feature_collection_sort_value
         SortField.Saving -> Res.string.feature_collection_sort_saving
+        SortField.Color -> Res.string.feature_collection_sort_color
         SortField.Random -> Res.string.feature_collection_sort_random
     },
 )

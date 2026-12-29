@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.net.toUri
 import androidx.palette.graphics.Palette
@@ -88,6 +89,8 @@ internal actual fun Image.toCoverPixels(): CoverPixels {
     bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
     return CoverPixels(bitmap.width, bitmap.height, pixels)
 }
+
+internal actual fun Image.toCoverBitmap(): androidx.compose.ui.graphics.ImageBitmap = toBitmap().asImageBitmap()
 
 /** The platform's own Palette, as before the move to Kotlin Multiplatform. */
 internal actual fun CoverPixels.swatches(): Swatches {

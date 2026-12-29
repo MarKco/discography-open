@@ -179,7 +179,7 @@ fun rememberCurrentTrack(releaseId: Long): State<SideTrack?> {
 }
 
 /**
- * The change of side or disc going on (the record is being turned over, a record put on by "Riconosci"), with the time left before the next track starts by
+ * The change of side or disc going on (the record is being turned over), with the time left before the next track starts by
  * itself. Null the rest of the time, so only what shows it recomposes each second, and only during the change.
  */
 @Composable

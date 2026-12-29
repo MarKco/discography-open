@@ -1,6 +1,7 @@
 package com.ilsecondodasinistra.discography.core.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.asComposeImageBitmap
 import androidx.compose.ui.graphics.toAwtImage
 import coil3.Image
 import coil3.request.ImageRequest
@@ -50,6 +51,8 @@ actual fun rememberAppSettingsOpener(): () -> Unit = {
         runCatching { ProcessBuilder("open", "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone").start() }
     }
 }
+
+internal actual fun Image.toCoverBitmap(): androidx.compose.ui.graphics.ImageBitmap = toBitmap().asComposeImageBitmap()
 
 internal actual fun Image.toCoverPixels(): CoverPixels {
     val bitmap = toBitmap()

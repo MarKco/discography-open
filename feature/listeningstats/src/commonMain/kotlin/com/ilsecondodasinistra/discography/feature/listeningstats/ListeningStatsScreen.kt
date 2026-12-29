@@ -110,6 +110,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SegmentedButton
@@ -137,6 +138,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.ilsecondodasinistra.discography.core.ui.NowPlayingLogo
+import com.ilsecondodasinistra.discography.core.model.StorySpan
+import androidx.compose.material.icons.rounded.AutoStories
+import com.ilsecondodasinistra.discography.feature.listeningstats.generated.resources.feature_listeningstats_story_choose
 import androidx.compose.ui.draw.clip
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -194,9 +198,11 @@ internal fun ListeningStatsScreen(
     onKpiSettings: () -> Unit,
     onHistoryClick: (HistoryPeriod) -> Unit,
     onTrendClick: () -> Unit,
+    onVinylStoryClick: (StorySpan) -> Unit,
     tabBarPadding: Dp = 0.dp,
     embedded: Boolean = false,
 ) {
+    var choosingStory by rememberSaveable { mutableStateOf(false) }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val top = if (embedded) 0.dp else WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val bottom = if (onBack == null) tabBarPadding else WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
@@ -215,6 +221,9 @@ internal fun ListeningStatsScreen(
                             style = MaterialTheme.typography.displaySmall,
                             modifier = Modifier.weight(1f),
                         )
+                        if (state.vinylDays.isNotEmpty()) IconButton(onClick = { choosingStory = true }) {
+                            Icon(Icons.Rounded.AutoStories, stringResource(Res.string.feature_listeningstats_story_choose))
+                        }
                         if (state.lastfm.available) LastfmToggleButton(state.lastfm, viewModel::setLastfm)
                         if (onBack == null) NowPlayingLogo(onOpen = onRecordClick, hideWhenIdle = true)
                     }
@@ -407,7 +416,7 @@ internal fun ListeningStatsScreen(
                 }
                 item(key = "year") {
                     val s = state.of("year")
-                    s.year?.let { YearCard(it, viewModel::setYear, onRecordClick) }
+                    s.year?.let { YearCard(it, viewModel::setYear, onRecordClick, onVinylStoryClick, onOtherSpan = { choosingStory = true }) }
                 }
                 item(key = "curiosities") {
                     val s = state.of("curiosities")
@@ -425,6 +434,14 @@ internal fun ListeningStatsScreen(
             }
         }
     }
+    if (choosingStory) StorySpanSheet(
+        state.vinylDays, state.today,
+        onPick = {
+            choosingStory = false
+            onVinylStoryClick(it)
+        },
+        onDismiss = { choosingStory = false },
+    )
     state.sheet?.let { sheet ->
         RecordsSheet(
             sheet, state.measure, onDismiss = viewModel::closeSheet,

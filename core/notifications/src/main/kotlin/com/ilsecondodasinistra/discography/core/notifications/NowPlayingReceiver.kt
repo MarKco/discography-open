@@ -38,6 +38,15 @@ class NowPlayingReceiver : BroadcastReceiver() {
                         entryPoint.nowPlayingNotifier().cancelNext()
                     }
                     ACTION_DISMISSED -> entryPoint.nowPlayingNotifier().dismiss(intent.getLongExtra(EXTRA_STARTED_AT, 0L))
+                    // The notifier posts the reminder and schedules the one after it.
+                    ACTION_CHANGE -> entryPoint.nowPlayingNotifier().refresh(controller.current())
+                    ACTION_CHANGE_DONE -> {
+                        entryPoint.nowPlayingNotifier().cancelChange()
+                        // Another record (or the same one put on again) may have taken the place of the one the notification was about.
+                        if (controller.current()?.startedAt == intent.getLongExtra(EXTRA_STARTED_AT, 0L)) {
+                            controller.confirmChange(next = intent.getIntExtra(EXTRA_INDEX, -1))
+                        }
+                    }
                     ACTION_TICK -> {
                         logTick(context, intent)
                         controller.finishIfElapsed()
@@ -70,6 +79,10 @@ class NowPlayingReceiver : BroadcastReceiver() {
         const val ACTION_STOP = "com.ilsecondodasinistra.discography.action.STOP_LISTENING"
         const val ACTION_FINISH = "com.ilsecondodasinistra.discography.action.FINISH_LISTENING"
         const val ACTION_TICK = "com.ilsecondodasinistra.discography.action.REFRESH_LISTENING"
+
+        /** A side ends now / the user turned the record over. */
+        const val ACTION_CHANGE = "com.ilsecondodasinistra.discography.action.SIDE_ENDED"
+        const val ACTION_CHANGE_DONE = "com.ilsecondodasinistra.discography.action.SIDE_CHANGED"
 
         /** The notification was swiped away (Android 14+ lets the user dismiss ongoing ones). */
         const val ACTION_DISMISSED = "com.ilsecondodasinistra.discography.action.NOTIFICATION_DISMISSED"

@@ -48,6 +48,7 @@ interface UserPreferencesRepository {
     suspend fun setSortOrder(order: SortOrder)
     suspend fun setListeningNotification(enabled: Boolean)
     suspend fun setNotificationCountdown(enabled: Boolean)
+    suspend fun setFlipReminder(enabled: Boolean)
     suspend fun setSpotifyButton(enabled: Boolean)
     suspend fun setSpotifyAutoPlay(enabled: Boolean)
     suspend fun setSongRecognition(enabled: Boolean)
@@ -114,6 +115,7 @@ internal class DataStoreUserPreferencesRepository constructor(
             ),
             listeningNotification = prefs[LISTENING_NOTIFICATION] ?: true,
             notificationCountdown = prefs[NOTIFICATION_COUNTDOWN] ?: false,
+            flipReminder = prefs[FLIP_REMINDER] ?: true,
             spotifyButton = prefs[SPOTIFY_BUTTON] ?: false,
             spotifyAutoPlay = prefs[SPOTIFY_AUTO_PLAY] ?: true,
             songRecognition = prefs[SONG_RECOGNITION] ?: true,
@@ -166,6 +168,10 @@ internal class DataStoreUserPreferencesRepository constructor(
 
     override suspend fun setListeningNotification(enabled: Boolean) {
         store.edit { it[LISTENING_NOTIFICATION] = enabled }
+    }
+
+    override suspend fun setFlipReminder(enabled: Boolean) {
+        store.edit { it[FLIP_REMINDER] = enabled }
     }
 
     override suspend fun setNotificationCountdown(enabled: Boolean) {
@@ -342,6 +348,7 @@ internal class DataStoreUserPreferencesRepository constructor(
             it[SORT_ASCENDING] = preferences.sortOrder.ascending
             it[LISTENING_NOTIFICATION] = preferences.listeningNotification
             it[NOTIFICATION_COUNTDOWN] = preferences.notificationCountdown
+            it[FLIP_REMINDER] = preferences.flipReminder
             it[SPOTIFY_BUTTON] = preferences.spotifyButton
             it[SPOTIFY_AUTO_PLAY] = preferences.spotifyAutoPlay
             it[SONG_RECOGNITION] = preferences.songRecognition
@@ -393,6 +400,7 @@ internal class DataStoreUserPreferencesRepository constructor(
         val SORT_ASCENDING = booleanPreferencesKey("sort_ascending")
         val LISTENING_NOTIFICATION = booleanPreferencesKey("listening_notification")
         val NOTIFICATION_COUNTDOWN = booleanPreferencesKey("notification_countdown")
+        val FLIP_REMINDER = booleanPreferencesKey("flip_reminder")
         val SPOTIFY_BUTTON = booleanPreferencesKey("spotify_button")
         val SPOTIFY_AUTO_PLAY = booleanPreferencesKey("spotify_auto_play")
         val SONG_RECOGNITION = booleanPreferencesKey("song_recognition")

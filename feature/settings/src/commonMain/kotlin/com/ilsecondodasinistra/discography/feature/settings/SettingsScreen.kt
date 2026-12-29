@@ -69,6 +69,8 @@ import com.ilsecondodasinistra.discography.feature.settings.generated.resources.
 import com.ilsecondodasinistra.discography.feature.settings.generated.resources.feature_settings_notification_summary
 import com.ilsecondodasinistra.discography.feature.settings.generated.resources.feature_settings_notification_countdown_summary
 import com.ilsecondodasinistra.discography.feature.settings.generated.resources.feature_settings_notification_countdown
+import com.ilsecondodasinistra.discography.feature.settings.generated.resources.feature_settings_flip_reminder
+import com.ilsecondodasinistra.discography.feature.settings.generated.resources.feature_settings_flip_reminder_summary
 import com.ilsecondodasinistra.discography.feature.settings.generated.resources.feature_settings_notification_blocked
 import com.ilsecondodasinistra.discography.feature.settings.generated.resources.feature_settings_notification_allow
 import com.ilsecondodasinistra.discography.feature.settings.generated.resources.feature_settings_notification
@@ -134,6 +136,7 @@ import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.FlipCameraAndroid
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.ViewAgenda
@@ -428,6 +431,13 @@ internal fun SettingsScreen(viewModel: SettingsViewModel, initialTab: SettingsTa
                                         enabled = state.notificationEnabled,
                                     )
                                 },
+                            )
+                            SettingRow(
+                                icon = Icons.Rounded.FlipCameraAndroid,
+                                title = stringResource(Res.string.feature_settings_flip_reminder),
+                                summary = stringResource(Res.string.feature_settings_flip_reminder_summary),
+                                onClick = { viewModel.setFlipReminder(!state.flipReminder) },
+                                trailing = { Switch(checked = state.flipReminder, onCheckedChange = viewModel::setFlipReminder) },
                             )
                             }
                             SettingRow(

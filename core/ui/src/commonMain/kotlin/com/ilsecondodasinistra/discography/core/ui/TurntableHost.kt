@@ -39,7 +39,7 @@ import com.ilsecondodasinistra.discography.core.model.TurntableChange
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * What the turntable asks of the user from anywhere in the app, for a record put on by "Riconosci" (the only one whose tracks are known): while the record is
+ * What the turntable asks of the user from anywhere in the app, for a record whose sides are known: while the record is
  * being turned over (or the disc changed) a bar "Gira il disco · tocca quando hai fatto" that starts the next side at once, and, after a long press on a track,
  * the message "Ora in ascolto: …" with "Annulla".
  */

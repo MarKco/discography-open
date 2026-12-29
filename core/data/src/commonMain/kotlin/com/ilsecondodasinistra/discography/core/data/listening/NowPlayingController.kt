@@ -58,7 +58,9 @@ class NowPlayingController internal constructor(
      * the session starts that much earlier, so the time left and the end alarm are right. [side] = only that side is on the platter: its length and tracks are the session's.
      */
     suspend fun play(record: Record, now: Long = System.currentTimeMillis(), elapsedMs: Long = 0, side: RecordPosition.SideSession? = null, recognized: Boolean = false): Replaced {
-        val duration = side?.let { RecordDuration(it.durationMs, it.firstTrackMs, estimated = false) } ?: RecordDuration.of(record)
+        // Put on by hand it starts from the beginning: the sides are known when every track has a time (the reminder to turn it over needs them).
+        val session = side ?: if (recognized) null else RecordPosition.wholeSession(record)
+        val duration = session?.let { RecordDuration(it.durationMs, it.firstTrackMs, estimated = false) } ?: RecordDuration.of(record)
         val playing = NowPlaying(
             releaseId = record.summary.releaseId,
             instanceKey = record.summary.key,
@@ -68,7 +70,7 @@ class NowPlayingController internal constructor(
             startedAt = now - elapsedMs.coerceAtLeast(0),
             durationMs = duration.totalMs,
             firstTrackMs = duration.firstTrackMs,
-            side = side?.tracks.orEmpty(),
+            side = session?.tracks.orEmpty(),
             recognized = recognized,
         )
         var replaced: Replaced
@@ -133,17 +135,16 @@ class NowPlayingController internal constructor(
 
     /**
      * "Ho girato il disco" / "ho cambiato disco": the next side starts now, not at the time the session had planned for it. Only while the record is being
-     * turned over; the tracks that follow (and the end of the session) move with it.
+     * turned over; the tracks that follow (and the end of the session) move with it. [next] = the track the answer is about (the notification): it is taken also
+     * when that side was already thought to be playing, because whoever is in another room gets to the turntable late.
      */
-    suspend fun confirmChange(now: Long = System.currentTimeMillis()) {
+    suspend fun confirmChange(now: Long = System.currentTimeMillis(), next: Int? = null) {
         val updated = mutex.withLock {
             val playing = current() ?: return
-            val next = playing.changeIndexAt(now) ?: return
-            val delta = (now - playing.startedAt) - playing.side[next].startMs
-            playing.copy(
-                side = playing.side.mapIndexed { index, track -> if (index >= next) track.copy(startMs = track.startMs + delta) else track },
-                durationMs = playing.durationMs + delta,
-            ).also { write(it) }
+            val index = next ?: playing.changeIndexAt(now) ?: return
+            val moved = playing.sideStartedAt(index, now) ?: return
+            write(moved)
+            moved
         }
         notifyListeners(updated)
     }

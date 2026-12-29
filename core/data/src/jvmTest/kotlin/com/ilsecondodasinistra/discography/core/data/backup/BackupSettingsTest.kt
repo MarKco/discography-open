@@ -30,6 +30,7 @@ class BackupSettingsTest {
         sortOrder = SortOrder(SortField.Price, ascending = false),
         listeningNotification = false,
         notificationCountdown = true,
+        flipReminder = false,
         spotifyButton = true,
         spotifyAutoPlay = false,
         songRecognition = false,

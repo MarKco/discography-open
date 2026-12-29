@@ -52,6 +52,7 @@ data class BackupSettings(
     val sortAscending: Boolean? = null,
     val listeningNotification: Boolean? = null,
     val notificationCountdown: Boolean? = null,
+    val flipReminder: Boolean? = null,
     val spotifyButton: Boolean? = null,
     val spotifyAutoPlay: Boolean? = null,
     val songRecognition: Boolean? = null,

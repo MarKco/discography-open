@@ -91,6 +91,7 @@ data class SettingsUiState(
     val songRecognition: Boolean = true,
     val pathsTab: Boolean = true,
     val lastfm: LastfmUi = LastfmUi(),
+    val flipReminder: Boolean = true,
 )
 
 /** The Discogs prices: when they were last refreshed, for how many releases, and a refresh in progress. */
@@ -197,6 +198,7 @@ class SettingsViewModel constructor(
             nowPlayingLogo = prefs.nowPlayingLogo,
             liveBadge = prefs.liveBadge,
             songRecognition = prefs.songRecognition,
+            flipReminder = prefs.flipReminder,
         )
     }
 
@@ -217,6 +219,13 @@ class SettingsViewModel constructor(
     fun setNotification(enabled: Boolean) {
         viewModelScope.launch {
             preferences.setListeningNotification(enabled)
+            notifier?.refresh(controller.current())
+        }
+    }
+
+    fun setFlipReminder(enabled: Boolean) {
+        viewModelScope.launch {
+            preferences.setFlipReminder(enabled)
             notifier?.refresh(controller.current())
         }
     }

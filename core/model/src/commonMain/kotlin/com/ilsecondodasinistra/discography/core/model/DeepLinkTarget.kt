@@ -13,6 +13,12 @@ sealed interface DeepLinkTarget {
     /** "Andamento nel tempo" full screen. */
     data object Trend : DeepLinkTarget
 
+    /** "Il tuo anno in vinile" in screens; [slide] opens it still on that one (used to look at it). */
+    data class VinylStory(val span: StorySpan, val slide: Int? = null) : DeepLinkTarget
+
+    /** The wall of covers by colour, with the whole collection. */
+    data object Wall : DeepLinkTarget
+
     /** The Settings screen. */
     data object Settings : DeepLinkTarget
 

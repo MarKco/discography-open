@@ -8,5 +8,6 @@ fun listeningstatsModule() = module {
     viewModel { p -> ListeningHistoryViewModel(p.getOrNull(), get(), get(), get()) }
     viewModel { ListeningStatsViewModel(get(), get(), get(), get(), get(), get()) }
     viewModel { RecognitionHistoryViewModel(get()) }
+    viewModel { p -> VinylStoryViewModel(p.get(), get(), get(), get(), get(), get(), get()) }
     viewModel { TrendViewModel(get(), get(), get(), get(), get()) }
 }

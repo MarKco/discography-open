@@ -19,6 +19,10 @@ import com.ilsecondodasinistra.discography.core.data.UserPreferencesRepository
 import com.ilsecondodasinistra.discography.core.model.ArtistCredit
 import com.ilsecondodasinistra.discography.core.model.CollectionFilter
 import com.ilsecondodasinistra.discography.core.model.CopyMoney
+import com.ilsecondodasinistra.discography.core.model.CoverTone
+import com.ilsecondodasinistra.discography.core.model.ColorFamily
+import com.ilsecondodasinistra.discography.core.data.CoverToneRepository
+import kotlinx.coroutines.flow.flow
 import com.ilsecondodasinistra.discography.core.model.LiveState
 import com.ilsecondodasinistra.discography.core.model.Nationality
 import com.ilsecondodasinistra.discography.core.model.recordNationality
@@ -81,6 +85,8 @@ data class CollectionUiState(
     val preferences: UserPreferences = UserPreferences(),
     /** Seed of the Casuale order: a reshuffle changes it, so the views take it as a reason to go back to the top. */
     val seed: Long = 0,
+    /** Covers whose colour is not known yet, while the list is by colour: the screen measures them. */
+    val untoned: List<String> = emptyList(),
 )
 
 class CollectionViewModel constructor(
@@ -91,6 +97,7 @@ class CollectionViewModel constructor(
     private val lyricsRepository: LyricsRepository,
     private val translationRepository: TranslationRepository,
     private val moodManager: MoodManager,
+    private val coverTones: CoverToneRepository,
     private val savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -141,11 +148,20 @@ class CollectionViewModel constructor(
         lyricsRepository.releasesWithLyrics() + translations to translations
     }.distinctUntilChanged(), moodManager.moods) { (lyrics, translations), moods -> TextAvailability(lyrics, translations, moods) }
 
-    private val moneyAndOrigins = combine(money, origins, texts) { money, origins, texts -> Triple(money, origins, texts) }
+    private class Lookups(
+        val money: Map<String, CopyMoney>,
+        val origins: Map<String, List<String>>,
+        val texts: TextAvailability,
+        val tones: Map<String, CoverTone>,
+        val colorNames: Map<ColorFamily, String>,
+    )
+
+    private val lookups = combine(money, origins, texts, coverTones.tones, flow { emit(colorNames()) }, ::Lookups)
 
     val uiState: StateFlow<CollectionUiState> =
-        combine(records, filter, preferencesAndSeed, options, moneyAndOrigins) { all, filter, (prefs, seed), options, (money, origins, texts) ->
-            val filtered = RecordQuery.apply(all, filter, prefs.sortOrder, money, seed, origins, texts)
+        combine(records, filter, preferencesAndSeed, options, lookups) { all, filter, (prefs, seed), options, lookups ->
+            val money = lookups.money
+            val filtered = RecordQuery.apply(all, filter, prefs.sortOrder, money, seed, lookups.origins, lookups.texts, lookups.tones)
             CollectionUiState(
                 loading = false,
                 items = filtered.map {
@@ -154,7 +170,8 @@ class CollectionViewModel constructor(
                         it,
                         RecordQuery.searchHint(it, filter.query, copy?.purchase?.shop?.name),
                         badge(copy, prefs.sortOrder.field),
-                        scrubLabel(it, copy, prefs.sortOrder.field),
+                        if (prefs.sortOrder.field == SortField.Color) it.cover?.let { c -> lookups.tones[c.thumbPath] }?.let { t -> lookups.colorNames[t.family] } ?: NONE
+                        else scrubLabel(it, copy, prefs.sortOrder.field),
                     )
                 },
                 total = all.size,
@@ -162,9 +179,14 @@ class CollectionViewModel constructor(
                 options = options,
                 preferences = prefs,
                 seed = seed,
+                untoned = if (prefs.sortOrder.field == SortField.Color) all.untoned(lookups.tones) else emptyList(),
             )
         }.flowOn(Dispatchers.Default) // search and sort run at every keystroke: not on the main thread
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), CollectionUiState())
+
+    fun onTonesMeasured(tones: Map<String, CoverTone>) {
+        viewModelScope.launch { coverTones.add(tones) }
+    }
 
     fun clearQuery() = query.clearText()
 
@@ -270,7 +292,7 @@ class CollectionViewModel constructor(
         SortField.Rating -> record.rating?.takeIf { it > 0 }?.let { "★".repeat(it) } ?: NONE
         SortField.Label -> record.label.firstOrNull()?.takeIf { it.isLetter() }?.uppercase() ?: if (record.label.isBlank()) NONE else "#"
         SortField.Price, SortField.MarketValue, SortField.Saving -> badge(money, field) ?: NONE
-        SortField.Random -> ""
+        SortField.Color, SortField.Random -> ""
     }
 
     private fun <T> Set<T>.toggle(value: T) = if (value in this) this - value else this + value
@@ -285,3 +307,6 @@ class CollectionViewModel constructor(
         )
     }
 }
+
+/** The thumbnails whose colour is not among [tones] yet. */
+internal fun List<RecordSummary>.untoned(tones: Map<String, CoverTone>): List<String> = mapNotNull { it.cover?.thumbPath }.distinct().filterNot { it in tones }

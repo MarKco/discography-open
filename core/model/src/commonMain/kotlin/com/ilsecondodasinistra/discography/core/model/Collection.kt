@@ -21,7 +21,7 @@ enum class FormatCategory {
     }
 }
 
-enum class SortField { Artist, Title, Year, DateAdded, Rating, Label, Folder, Price, PurchaseDate, MarketValue, Saving, Random }
+enum class SortField { Artist, Title, Year, DateAdded, Rating, Label, Folder, Price, PurchaseDate, MarketValue, Saving, Color, Random }
 
 data class SortOrder(val field: SortField = SortField.Artist, val ascending: Boolean = true)
 
@@ -75,6 +75,8 @@ data class UserPreferences(
     val listeningNotification: Boolean = true,
     /** The status bar chip of that notification (Android 16+) counts down like a CD player (1:14:16) instead of showing the minutes left (−75'). */
     val notificationCountdown: Boolean = false,
+    /** Notification "Gira il disco" when a side ends and the app is not on screen. */
+    val flipReminder: Boolean = true,
     /** "Apri su Spotify" button in the record detail. */
     val spotifyButton: Boolean = false,
     /** Opening a record on Spotify also puts it on the turntable. */

@@ -87,7 +87,7 @@ class CatalogSeeder internal constructor(
     }
 
     internal companion object {
-        private val SEEDED_CATALOG = stringPreferencesKey("seeded_catalog")
+        val SEEDED_CATALOG = stringPreferencesKey("seeded_catalog")
 
         /** [CollectionId] of the catalog in use: the folder sync refuses the files of any other collection. */
         val COLLECTION_ID = stringPreferencesKey("collection_id")

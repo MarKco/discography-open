@@ -35,7 +35,10 @@ data class NowPlaying(
     val startedAt: Long,
     val durationMs: Long,
     val firstTrackMs: Long,
-    /** When the session is one side of the record (put on by "Riconosci"): its tracks, so the track playing now can be told. Empty = unknown. */
+    /**
+     * The tracks the session goes through, with the pauses between sides. Known for a record put on by "Riconosci", and for one put on by hand when all its tracks have
+     * a time: there they only tell when a side ends, more or less ([recognized] false: no track is said to be playing). Empty = unknown.
+     */
     val side: List<SideTrack> = emptyList(),
     /** Put on by "Riconosci il disco": the listen it becomes is marked as recognised. */
     val recognized: Boolean = false,
@@ -43,10 +46,11 @@ data class NowPlaying(
     val endsAt: Long get() = startedAt + durationMs
 
     /**
-     * The track of [side] playing at [now]; null when the sides are not known, the session has not started, it is over, or the record is being
-     * turned over (the time between two sides or discs, see [changeAt]).
+     * The track of [side] playing at [now]; null when the position is not known (only "Riconosci" knows it), the session has not started, it is over, or the
+     * record is being turned over (the time between two sides or discs, see [changeAt]).
      */
     fun trackAt(now: Long): SideTrack? {
+        if (!recognized) return null
         val elapsed = now - startedAt
         return side.lastOrNull { elapsed >= it.startMs }?.takeIf { elapsed < it.startMs + it.durationMs }
     }
@@ -74,9 +78,43 @@ data class NowPlaying(
     /** The change of side or disc going on at [now], with the time the player has left before the next track starts by itself. */
     fun changeAt(now: Long): TurntableChange? = changeIndexAt(now)?.let { i ->
         TurntableChange(
-            disc = positionDisc(side[i - 1].position) != positionDisc(side[i].position),
+            disc = isDiscChange(i),
             next = side[i],
             remainingMs = side[i].startMs - (now - startedAt),
+        )
+    }
+
+    /** When the change of side or disc before track [index] begins; null when that track follows the previous one without a pause. */
+    fun changeStart(index: Int): Long? {
+        val previous = side.getOrNull(index - 1) ?: return null
+        val next = side.getOrNull(index) ?: return null
+        val end = previous.startMs + previous.durationMs
+        return if (next.startMs > end) startedAt + end else null
+    }
+
+    /** When the next change of side or disc begins, strictly after [now]; null when there is none left. */
+    fun nextChangeStart(now: Long): Long? = side.indices.firstNotNullOfOrNull { i -> changeStart(i)?.takeIf { it > now } }
+
+    /** The latest change begun at most [withinMs] ago, still going on or not: index in [side] of the track after it. */
+    fun recentChangeIndex(now: Long, withinMs: Long): Int? =
+        side.indices.lastOrNull { i -> changeStart(i)?.let { it <= now } == true }?.takeIf { i -> changeStart(i)?.let { now - it <= withinMs } == true }
+
+    /** Whether the change before track [index] is one of disc and not of side. */
+    fun isDiscChange(index: Int): Boolean =
+        index in 1 until side.size && positionDisc(side[index - 1].position) != positionDisc(side[index].position)
+
+    /**
+     * The session once track [index] (the first of its side) starts at [now] and not when it was planned: it and what follows move. Null when [now] is before that
+     * change, or when the next change has begun already (too late to say anything about this one).
+     */
+    fun sideStartedAt(index: Int, now: Long): NowPlaying? {
+        val begin = changeStart(index) ?: return null
+        val following = (index + 1 until side.size).firstNotNullOfOrNull { changeStart(it) } ?: endsAt
+        if (now < begin || now >= following) return null
+        val delta = (now - startedAt) - side[index].startMs
+        return copy(
+            side = side.mapIndexed { i, track -> if (i >= index) track.copy(startMs = track.startMs + delta) else track },
+            durationMs = durationMs + delta,
         )
     }
 

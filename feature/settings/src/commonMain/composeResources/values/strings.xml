@@ -38,6 +38,8 @@
     <string name="feature_settings_stats_tab_summary">Una scorciatoia alle statistiche di ascolto nella barra in basso</string>
     <string name="feature_settings_notification">Notifica durante l'ascolto</string>
     <string name="feature_settings_notification_summary">Il disco sul piatto e il tempo che manca, con "Interrompi ascolto"</string>
+    <string name="feature_settings_flip_reminder">Avviso «Gira il disco»</string>
+    <string name="feature_settings_flip_reminder_summary">Una notifica quando finisce un lato, se l'app non è in primo piano. Per i dischi messi su a mano il momento è stimato, e serve la durata di tutti i brani</string>
     <string name="feature_settings_notification_countdown">Cronometro nella barra di stato</string>
     <string name="feature_settings_notification_countdown_summary">Il tempo che manca scorre come su un lettore CD (1:14:16), invece dei soli minuti (−75')</string>
     <string name="feature_settings_now_playing_logo">Icona che gira</string>

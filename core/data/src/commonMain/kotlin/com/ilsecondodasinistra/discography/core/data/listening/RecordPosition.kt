@@ -66,6 +66,16 @@ object RecordPosition {
         )
     }
 
+    /**
+     * The sides of a record put on by hand from its beginning; null when they can't be told: a track without a time (a guess would call for the change at the wrong
+     * moment) or nothing to turn over.
+     */
+    fun wholeSession(record: Record): SideSession? {
+        val all = playable(record)
+        if (all.any { RecordDuration.parse(it.duration) == null } || all.distinctBy { sideOf(it.position) }.size < 2) return null
+        return sideSession(record, all.first(), 0L)
+    }
+
     /** Milliseconds played when the song was at [songPositionMs] (see [sideSession]). */
     fun elapsedMs(record: Record, track: Track, songPositionMs: Long?): Long = sideSession(record, track, songPositionMs).elapsedMs
 

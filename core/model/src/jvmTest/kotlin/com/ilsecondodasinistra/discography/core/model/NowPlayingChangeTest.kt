@@ -62,6 +62,39 @@ class NowPlayingChangeTest {
     }
 
     @Test
+    fun putOnByHandTheSidesAreKnownButNoTrackIsSaidToBePlaying() {
+        val manual = playing.copy(recognized = false)
+        assertNull(manual.trackAt(at(10)))
+        assertEquals("Tre", manual.changeAt(at(210)).orFail().next.title)
+    }
+
+    @Test
+    fun theNextChangeIsTheOneThatHasNotBegun() {
+        assertEquals(at(200), playing.nextChangeStart(at(0)))
+        assertNull(playing.nextChangeStart(at(200)))
+        assertNull(playing.recentChangeIndex(at(199), 120_000))
+        assertEquals(2, playing.recentChangeIndex(at(200), 120_000))
+        assertEquals(2, playing.recentChangeIndex(at(300), 120_000))
+        assertNull(playing.recentChangeIndex(at(321), 120_000))
+    }
+
+    @Test
+    fun aSideStartedEarlyOrLateMovesWhatFollows() {
+        val early = playing.sideStartedAt(2, at(210)).orFail()
+        assertEquals(210_000, early.side[2].startMs)
+        assertEquals(310_000, early.durationMs)
+        // Whoever was in another room got there when side B was thought to be half way.
+        val late = playing.sideStartedAt(2, at(280)).orFail()
+        assertEquals("Tre", late.trackAt(at(280))?.title)
+        assertEquals(380_000, late.durationMs)
+        assertEquals(200_000, late.activeAt(at(280)))
+        assertNull(playing.sideStartedAt(2, at(150)))
+        assertNull(playing.sideStartedAt(2, at(330)))
+        assertNull(playing.sideStartedAt(1, at(210)))
+        assertNull(playing.sideStartedAt(-1, at(210)))
+    }
+
+    @Test
     fun discsAreWorkedOutFromThePositions() {
         assertEquals(0, positionDisc("A1"))
         assertEquals(0, positionDisc("B3"))

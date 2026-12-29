@@ -91,6 +91,7 @@ fun dataModule() = module {
     single { ShazamClient() }
     single { SongRecognizer(get(), get(), get()) }
     single { RecognitionHistory(get()) }
+    single { CoverToneRepository(get()) }
     singleOf(::TranslationLog)
 
     singleOf(::SyncSettingsRepository)

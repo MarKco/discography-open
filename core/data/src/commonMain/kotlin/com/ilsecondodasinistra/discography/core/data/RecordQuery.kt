@@ -3,6 +3,7 @@ package com.ilsecondodasinistra.discography.core.data
 import com.ilsecondodasinistra.discography.core.model.CollectionFilter
 import com.ilsecondodasinistra.discography.core.model.Mood
 import com.ilsecondodasinistra.discography.core.model.CopyMoney
+import com.ilsecondodasinistra.discography.core.model.CoverTone
 import com.ilsecondodasinistra.discography.core.model.PurchaseKind
 import com.ilsecondodasinistra.discography.core.model.RecordSummary
 import com.ilsecondodasinistra.discography.core.model.SearchHint
@@ -20,6 +21,7 @@ object RecordQuery {
 
     /**
      * [money]: price and market value of each copy by key, for the purchase filters, sorts and the shop in the search.
+     * [tones]: the colour of each cover by thumbnail path, for [SortField.Color].
      * [origins]: the country of each main artist of each copy by key ("" = unknown), for the nationality filters.
      */
     fun apply(
@@ -30,10 +32,11 @@ object RecordQuery {
         seed: Long = 0,
         origins: Map<String, List<String>> = emptyMap(),
         texts: TextAvailability = TextAvailability.None,
+        tones: Map<String, CoverTone> = emptyMap(),
     ): List<RecordSummary> {
         // Normalized once per query, not once per record.
         val tokens = SearchNormalizer.tokens(filter.query)
-        return sort(records.filter { matches(it, filter, money[it.key], tokens, origins[it.key].orEmpty(), texts) }, sort, money, seed)
+        return sort(records.filter { matches(it, filter, money[it.key], tokens, origins[it.key].orEmpty(), texts) }, sort, money, seed, tones)
     }
 
     fun matches(record: RecordSummary, filter: CollectionFilter, money: CopyMoney? = null, origin: List<String> = emptyList(), texts: TextAvailability = TextAvailability.None): Boolean =
@@ -64,7 +67,7 @@ object RecordQuery {
      * [seed] only matters for [SortField.Random]: each record gets a fixed rank from its key and the seed, so
      * searching or filtering removes records without reshuffling the ones left.
      */
-    fun sort(records: List<RecordSummary>, sort: SortOrder, money: Map<String, CopyMoney> = emptyMap(), seed: Long = 0): List<RecordSummary> {
+    fun sort(records: List<RecordSummary>, sort: SortOrder, money: Map<String, CopyMoney> = emptyMap(), seed: Long = 0, tones: Map<String, CoverTone> = emptyMap()): List<RecordSummary> {
         if (sort.field == SortField.Random) {
             return records.sortedWith(compareBy<RecordSummary> { shuffleRank(it.key, seed) }.thenBy { it.key })
         }
@@ -83,6 +86,7 @@ object RecordQuery {
             SortField.PurchaseDate -> nullsLast(sort.ascending) { money[it.key]?.purchase?.date?.start?.toEpochDay() }
             SortField.MarketValue -> nullsLast(sort.ascending) { money[it.key]?.value?.cents }
             SortField.Saving -> nullsLast(sort.ascending) { money[it.key]?.savedCents }
+            SortField.Color -> nullsLast(sort.ascending, CoverTone.ORDER) { it.cover?.let { cover -> tones[cover.thumbPath] } }
             SortField.Random -> byArtist
         }
         return records.sortedWith(primary.then(byArtist))
@@ -129,7 +133,9 @@ object RecordQuery {
     private fun <T> Comparator<T>.directed(ascending: Boolean) = if (ascending) this else reversed()
 
     /** Missing values always go last, whatever the direction. */
-    private fun <T : Comparable<T>> nullsLast(ascending: Boolean, selector: (RecordSummary) -> T?) =
+    private fun <T : Comparable<T>> nullsLast(ascending: Boolean, selector: (RecordSummary) -> T?) = nullsLast(ascending, naturalOrder<T>(), selector)
+
+    private fun <T : Any> nullsLast(ascending: Boolean, order: Comparator<T>, selector: (RecordSummary) -> T?) =
         Comparator<RecordSummary> { a, b ->
             val va = selector(a)
             val vb = selector(b)
@@ -137,8 +143,8 @@ object RecordQuery {
                 va == null && vb == null -> 0
                 va == null -> 1
                 vb == null -> -1
-                ascending -> va.compareTo(vb)
-                else -> vb.compareTo(va)
+                ascending -> order.compare(va, vb)
+                else -> order.compare(vb, va)
             }
         }
 }

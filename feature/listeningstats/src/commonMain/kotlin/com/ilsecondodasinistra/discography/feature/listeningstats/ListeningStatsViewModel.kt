@@ -58,6 +58,8 @@ import com.ilsecondodasinistra.discography.core.model.listeningYears
 import com.ilsecondodasinistra.discography.core.model.rotating
 import com.ilsecondodasinistra.discography.core.model.timingThreshold
 import com.ilsecondodasinistra.discography.core.model.yearInFocus
+import com.ilsecondodasinistra.discography.core.model.VinylStory
+import com.ilsecondodasinistra.discography.core.model.StorySpan
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.ZoneId
@@ -95,6 +97,8 @@ data class ListeningStatsUiState(
     /** Decades by share of listens in the period vs share of the collection. */
     val decades: List<DecadeShare> = emptyList(),
     val today: LocalDate = LocalDate.now(),
+    /** The days with something on the turntable, oldest first: what the story can be told about. */
+    val vinylDays: List<LocalDate> = emptyList(),
     val sheet: StatsSheet? = null,
     /** Fewest listens in the period (same period selector as the top records). */
     val leastListened: List<RecordStat> = emptyList(),
@@ -178,6 +182,8 @@ data class YearInVinyl(
     val topRecord: RecordStat?,
     val topArtist: String?,
     val decade: Int?,
+    /** The turntable has listens in that year: the story in screens has something to tell. */
+    val hasStory: Boolean = false,
 )
 
 /** Records behind a tapped column/bar or calendar day. */
@@ -281,6 +287,7 @@ class ListeningStatsViewModel constructor(
     private class Fixed(
         val snap: Snapshot,
         val forgotten: List<ForgottenRecord>,
+        val vinylDays: List<LocalDate>,
         val daily: Map<LocalDate, Float>,
         val curiosities: List<ListeningCuriosity>,
         val anniversaries: Anniversaries?,
@@ -298,6 +305,7 @@ class ListeningStatsViewModel constructor(
         Fixed(
             snap = snap,
             forgotten = forgottenRecords(snap.records, snap.listens, snap.zone),
+            vinylDays = VinylStory.days(snap.vinylListens, snap.zone),
             daily = snap.stats.daily(),
             curiosities = snap.stats.curiosities(),
             anniversaries = AnniversaryFinder.findListening(snap.records, snap.today, ANNIVERSARIES, snap.vinylListens),
@@ -372,6 +380,7 @@ class ListeningStatsViewModel constructor(
             streamOnly = if (snap.lastfm == null) emptyList() else periodRecords.filter { LastfmFusion.isStreamKey(it.record.key) }.take(TOP),
             streamedFirst = fixed.streamedFirst,
             today = snap.today,
+            vinylDays = fixed.vinylDays,
         )
     }
 
@@ -420,6 +429,7 @@ class ListeningStatsViewModel constructor(
             topRecord = stats.records(StatsPeriod.All, StatsMeasure.Listens).firstOrNull(),
             topArtist = stats.topArtists(StatsPeriod.All, StatsMeasure.Listens, 1).firstOrNull()?.artist?.name,
             decade = stats.groups(StatsGrouping.Decade, StatsMeasure.Listens, StatsPeriod.All).firstOrNull()?.key?.toIntOrNull(),
+            hasStory = VinylStory.hasStory(VinylStory.days(snap.vinylListens, snap.zone), StorySpan.Year(year), snap.today),
         )
     }
 

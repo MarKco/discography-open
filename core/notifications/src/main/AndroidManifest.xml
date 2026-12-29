@@ -5,6 +5,10 @@
     <!-- Android 16 Live Updates (promoted ongoing notification with a status bar chip). -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
 
+    <!-- "Gira il disco" is only useful at the end of a side: an inexact alarm can be minutes late. Granted at install; before Android 13 the other one is. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+
     <application>
         <receiver
             android:name=".NowPlayingReceiver"

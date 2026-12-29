@@ -25,6 +25,7 @@ import com.ilsecondodasinistra.discography.core.ui.NowPlayingLogo
 import com.ilsecondodasinistra.discography.feature.listeningstats.ListeningStatsTab
 import com.ilsecondodasinistra.discography.feature.paths.PathsTab
 import com.ilsecondodasinistra.discography.core.model.HistoryPeriod
+import com.ilsecondodasinistra.discography.core.model.StorySpan
 import com.ilsecondodasinistra.discography.shared.app.generated.resources.Res
 import com.ilsecondodasinistra.discography.shared.app.generated.resources.tab_paths
 import com.ilsecondodasinistra.discography.shared.app.generated.resources.tab_stats
@@ -46,6 +47,7 @@ fun ListeningHomeTab(
     onKpiSettings: () -> Unit,
     onHistoryClick: (HistoryPeriod) -> Unit,
     onTrendClick: () -> Unit,
+    onVinylStoryClick: (StorySpan) -> Unit,
     onPathOpen: (resume: Long, genre: String) -> Unit,
     contentPadding: PaddingValues,
 ) {
@@ -78,6 +80,7 @@ fun ListeningHomeTab(
                         onKpiSettings = onKpiSettings,
                         onHistoryClick = onHistoryClick,
                         onTrendClick = onTrendClick,
+                        onVinylStoryClick = onVinylStoryClick,
                         contentPadding = contentPadding,
                         embedded = pages.size > 1,
                     )

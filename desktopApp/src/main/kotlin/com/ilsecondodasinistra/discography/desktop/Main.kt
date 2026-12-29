@@ -48,6 +48,7 @@ import com.ilsecondodasinistra.discography.core.data.DesktopData
 import com.ilsecondodasinistra.discography.core.data.ImageTranscoder
 import com.ilsecondodasinistra.discography.core.designsystem.theme.DiscographyTheme
 import com.ilsecondodasinistra.discography.core.model.DeepLinkTarget
+import com.ilsecondodasinistra.discography.core.model.StorySpan
 import com.ilsecondodasinistra.discography.feature.addrelease.addreleaseModule
 import com.ilsecondodasinistra.discography.feature.artist.artistModule
 import com.ilsecondodasinistra.discography.feature.collection.collectionModule
@@ -140,7 +141,7 @@ private fun renderPng(target: File, size: Pair<Int, Int>, open: DeepLinkTarget?)
 }
 
 /**
- * Only for `--png` with `DISCOGRAPHY_DEMO_LISTENS=1` (the folder is a temporary one): about five hundred listens over three years on a dozen records, to look at the statistics
+ * Only for `--png` with `DISCOGRAPHY_DEMO_LISTENS=1` (or `=streaming`) (the folder is a temporary one): about five hundred listens over three years on a dozen records, to look at the statistics
  * charts, which are empty without a history. The desktop twin of the debug broadcast of the Android app.
  */
 private fun addDemoListens(data: DesktopData) = kotlinx.coroutines.runBlocking {
@@ -148,6 +149,7 @@ private fun addDemoListens(data: DesktopData) = kotlinx.coroutines.runBlocking {
     // With a Last.fm user and the switch on the pages show what they look like when the streaming counts (an empty history: nothing is added to the figures).
     data.koin.get<com.ilsecondodasinistra.discography.core.data.UserPreferencesRepository>().apply {
         setLastfmUser("demo")
+        setLastfmEnabled(true)
         setLastfmInStats(true)
     }
     val random = kotlin.random.Random(7)
@@ -159,6 +161,17 @@ private fun addDemoListens(data: DesktopData) = kotlinx.coroutines.runBlocking {
         val daysAgo = random.nextDouble() * random.nextDouble() * 3.2 * 365
         data.listening.addManual(record, now - (daysAgo * 86_400_000).toLong(), 1f)
     }
+    if (System.getenv("DISCOGRAPHY_DEMO_LISTENS") != "streaming") return@runBlocking
+    // `=streaming`: also a year of plays of invented albums, to look at what compares the two.
+    val dao = data.koin.get<com.ilsecondodasinistra.discography.core.database.LastfmDatabase>().lastfmDao()
+    val albums = (1..6).map { dao.insertAlbum(com.ilsecondodasinistra.discography.core.database.LastfmAlbumEntity(artist = "Artist $it", album = "Album $it", artistKey = "artist $it", albumKey = "album $it")) }
+    dao.insertScrobbles(
+        (0 until 150).flatMap { session ->
+            val start = now / 1000 - session * 2L * 86_400
+            (0 until 9).map { track -> com.ilsecondodasinistra.discography.core.database.LastfmScrobbleEntity(start + track * 240L, albums.random(random), "Track $track") }
+        },
+    )
+    data.koin.get<com.ilsecondodasinistra.discography.core.data.lastfm.LastfmStats>().refresh()
 }
 
 /** `--png file WxH recognize[:confirm]`: the "Riconosci il disco" choice sheet over a blank page, with real records of the collection (nothing is recognised: look only). */
@@ -207,7 +220,7 @@ fun main(args: Array<String>) {
         println("data: ${Locations.data.absolutePath}")
         return
     }
-    // `--png <file> [<width>x<height>] [record:<key>|artist:<id>|lyrics:<key>[:<position>]|timeline:<collection|spending|listening>|path:<releaseId>|radar:<releaseId>|stats|trend|settings]`: render one frame off screen (no window), to check the look without a display.
+    // `--png <file> [<width>x<height>] [record:<key>|artist:<id>|lyrics:<key>[:<position>]|timeline:<collection|spending|listening>|path:<releaseId>|radar:<releaseId>|story:<year|m3|all|from_to>[:<slide>]|stats|wall|trend|settings]`: render one frame off screen (no window), to check the look without a display.
     if (args.size >= 2 && args[0] == "--png") {
         val size = args.getOrNull(2)?.takeIf { 'x' in it }?.split('x')?.let { it[0].toInt() to it[1].toInt() } ?: (1100 to 800)
         args.getOrNull(3)?.takeIf { it.startsWith("recognize") }?.let { return renderRecognizePng(File(args[1]), size, confirm = it.endsWith(":confirm")) }
@@ -219,7 +232,9 @@ fun main(args: Array<String>) {
                 it.startsWith("timeline:") -> DeepLinkTarget.Timeline(it.removePrefix("timeline:"))
                 it.startsWith("radar:") -> DeepLinkTarget.Radar(it.removePrefix("radar:").toLong())
                 it.startsWith("path:") -> DeepLinkTarget.Path(it.removePrefix("path:").toLong())
+                it.startsWith("story:") -> it.removePrefix("story:").split(":").let { p -> StorySpan.decode(p[0])?.let { span -> DeepLinkTarget.VinylStory(span, p.getOrNull(1)?.toIntOrNull()) } }
                 it == "stats" -> DeepLinkTarget.Stats
+                it == "wall" -> DeepLinkTarget.Wall
                 it == "trend" -> DeepLinkTarget.Trend
                 it == "settings" -> DeepLinkTarget.Settings
                 else -> null
