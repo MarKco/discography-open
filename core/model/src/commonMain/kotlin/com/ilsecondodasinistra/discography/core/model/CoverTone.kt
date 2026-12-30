@@ -38,12 +38,12 @@ data class CoverTone(val hue: Int, val strength: Float, val lightness: Float) {
 
         private fun fromStart(hue: Int) = Math.floorMod(hue - START_HUE, 360)
 
-        /** Pink, red, orange… violet, then what has no colour from white to black. */
+        /** Pink, red, orange… violet, then what has no colour from black to white: blue and violet covers are dark, white next to them would be a jump. */
         val ORDER: Comparator<CoverTone> = Comparator { a, b ->
             when {
                 a.isColored != b.isColored -> if (a.isColored) -1 else 1
                 a.isColored -> compareValuesBy(a, b, { fromStart(it.hue) }, { -it.lightness })
-                else -> b.lightness.compareTo(a.lightness)
+                else -> a.lightness.compareTo(b.lightness)
             }
         }
 
@@ -115,4 +115,4 @@ data class CoverTone(val hue: Int, val strength: Float, val lightness: Float) {
 }
 
 /** What a [CoverTone] is called, in the order of the rainbow, then without colour. */
-enum class ColorFamily { Pink, Red, Orange, Yellow, Green, LightBlue, Blue, Violet, White, Grey, Black }
+enum class ColorFamily { Pink, Red, Orange, Yellow, Green, LightBlue, Blue, Violet, Black, Grey, White }

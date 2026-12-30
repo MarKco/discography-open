@@ -21,10 +21,10 @@ class CoverToneTest {
     }
 
     @Test
-    fun theOrderIsTheRainbowThenWhiteToBlack() {
+    fun theOrderIsTheRainbowThenBlackToWhite() {
         val families = listOf(0x101010, 0x1030C0, 0xFFFFFF, 0xF5D800, 0x808080, 0xD01010, 0x209040, 0xE91E63).map(::plain).sortedWith(CoverTone.ORDER).map { it.family }
         assertEquals(
-            listOf(ColorFamily.Pink, ColorFamily.Red, ColorFamily.Yellow, ColorFamily.Green, ColorFamily.Blue, ColorFamily.White, ColorFamily.Grey, ColorFamily.Black), families,
+            listOf(ColorFamily.Pink, ColorFamily.Red, ColorFamily.Yellow, ColorFamily.Green, ColorFamily.Blue, ColorFamily.Black, ColorFamily.Grey, ColorFamily.White), families,
         )
     }
 
@@ -69,13 +69,13 @@ class CoverToneTest {
 
     @Test
     fun lanesFollowTheHueAndGoFromLightToDark() {
-        // 4 reds and 3 blues (one place left in their lane, taken by the lightest grey), the other greys after
+        // 4 reds and 3 blues (one place left in their lane, taken by the darkest grey), the other greys after, darkest lane first
         val tones = List(4) { CoverTone(30, 0.1f, 0.2f + it / 10f) } + List(3) { CoverTone(265, 0.1f, 0.3f + it / 10f) } + List(9) { CoverTone(0, 0f, 0.1f * it) }
         val wall = wall(16, 1f) { tones[it] }
         assertEquals(4, wall.columns)
         assertEquals(listOf(3, 2, 1, 0), (0..3).map { wall.at(it, 0) })
-        assertEquals(setOf(4, 5, 6, 15), (0..3).map { wall.at(it, 1) }.toSet())
-        assertEquals(listOf(14, 13, 12, 11), (0..3).map { wall.at(it, 2) })
-        assertEquals(7, wall.at(3, 3))
+        assertEquals(listOf(6, 5, 4, 7), (0..3).map { wall.at(it, 1) })
+        assertEquals(listOf(11, 10, 9, 8), (0..3).map { wall.at(it, 2) })
+        assertEquals(listOf(15, 14, 13, 12), (0..3).map { wall.at(it, 3) })
     }
 }

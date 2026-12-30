@@ -27,11 +27,8 @@ class CoverWall<T>(private val lanes: List<List<T>>, private val sideways: Boole
             if (items.isEmpty()) return CoverWall(emptyList(), sideways, 0)
             val across = ceil(sqrt(items.size * (if (sideways) 1 / aspect else aspect))).toInt().coerceIn(1, items.size)
             val toned = items.mapNotNull { item -> toneOf(item)?.let { item to it } }.sortedWith(compareBy(CoverTone.ORDER) { it.second })
-            val colored = toned.filter { it.second.isColored }
-            val neutral = toned.drop(colored.size)
-            // The coloured lane left short is completed with the lightest of the others, so there is no hole in the middle of the wall.
-            val fill = if (colored.size % across == 0) 0 else across - colored.size % across
-            val lanes = (colored + neutral.take(fill)).chunked(across).map { lane -> lane.sortedByDescending { it.second.lightness } } + neutral.drop(fill).chunked(across)
+            // The last coloured lane, when short, goes on with the darkest of the covers without colour: no hole in the middle of the wall.
+            val lanes = toned.chunked(across).map { lane -> lane.sortedByDescending { it.second.lightness } }
             val untoned = items.filter { toneOf(it) == null }
             return CoverWall((lanes.flatten().map { it.first } + untoned).chunked(across), sideways, across)
         }
